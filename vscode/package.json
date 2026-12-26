@@ -1,0 +1,47 @@
+{
+  "name": "adwaita-vibe-themes",
+  "displayName": "Adwaita Vibe Themes",
+  "description": "Adwaita / libadwaita-inspired color themes for VS Code.",
+  "version": "1.0.0",
+  "license": "MIT",
+  "publisher": "adwaita-vibe",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "files": [
+    "adwaita-*.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "id": "Adwaita Dark",
+        "label": "Adwaita Dark",
+        "uiTheme": "vs-dark",
+        "path": "./adwaita-dark.json"
+      },
+      {
+        "id": "Adwaita Light",
+        "label": "Adwaita Light",
+        "uiTheme": "vs",
+        "path": "./adwaita-light.json"
+      },
+      {
+        "id": "Adwaita Dark (JBS)",
+        "label": "Adwaita Dark (JBS)",
+        "uiTheme": "vs-dark",
+        "path": "./adwaita-dark-jbs.json"
+      },
+      {
+        "id": "Adwaita Light (JBS)",
+        "label": "Adwaita Light (JBS)",
+        "uiTheme": "vs",
+        "path": "./adwaita-light-jbs.json"
+      }
+    ]
+  }
+}

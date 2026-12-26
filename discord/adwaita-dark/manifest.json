@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Adwaita for Discord",
+  "description": "Adwaita dark and light CSS theme for Discord Web/PWA (#3584e4 accent).",
+  "version": "1.0",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://discord.com/*",
+        "https://canary.discord.com/*",
+        "https://ptb.discord.com/*"
+      ],
+      "css": ["adwaita.css"],
+      "run_at": "document_start"
+    }
+  ]
+}

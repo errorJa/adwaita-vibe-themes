@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Adwaita Dark",
+  "description": "Adwaita dark chrome palette for Brave (adw-gtk3-dark surfaces, #3584e4 accent).",
+  "version": "1.0",
+  "theme": {
+    "colors": {
+      "frame": [34, 34, 38],
+      "frame_inactive": [34, 34, 38],
+      "frame_incognito": [28, 28, 32],
+      "frame_incognito_inactive": [34, 34, 38],
+      "toolbar": [46, 46, 50],
+      "tab_text": [255, 255, 255],
+      "tab_background_text": [154, 153, 150],
+      "tab_background_text_inactive": [154, 153, 150],
+      "bookmark_text": [222, 221, 218],
+      "toolbar_button_icon": [222, 221, 218],
+      "button_background": [57, 57, 61],
+      "omnibox_background": [29, 29, 32],
+      "omnibox_text": [255, 255, 255],
+      "ntp_background": [34, 34, 38],
+      "ntp_text": [255, 255, 255],
+      "ntp_link": [98, 160, 234],
+      "ntp_header": [29, 29, 32]
+    },
+    "properties": {
+      "ntp_background_alignment": "bottom",
+      "ntp_background_repeat": "no-repeat"
+    }
+  }
+}

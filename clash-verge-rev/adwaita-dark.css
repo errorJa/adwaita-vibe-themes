@@ -1,0 +1,356 @@
+/* =============================================================================
+   Adwaita theme for Clash Verge Rev v2.6.x — CSS injection
+   Surfaces: adw-gtk3-dark / libadwaita 1.8+; accent #3584e4.
+   Dark scheme by default; the light scheme follows the app's theme mode
+   (via the runtime --background-color that CVR sets inline on <html>).
+   Style: one rule per line where it fits; !important is required to beat
+   inline styles and the app's Emotion-generated classes.
+   ============================================================================= */
+
+/* ---------- 1. Dark palette (adw-gtk3-dark) ---------- */
+:scope,
+:root {
+  /* Surfaces */
+  --adw-window-bg: #222226; --adw-view-bg: #1d1d20; --adw-header-bg: #2e2e32; --adw-sidebar-bg: #2e2e32;
+  --adw-sidebar-backdrop: #28282c; --adw-dialog-bg: #36363a; --adw-card-bg: #2e2e32; --adw-dialog-card: #424246;
+  --adw-dialog-card-hover: #4b4b50; --adw-raised-bg: #39393d; --adw-hover-bg: #36363a;
+  /* Text and borders */
+  --adw-fg: #ffffff; --adw-fg-muted: #9a9996; --adw-fg-hover: #deddda; --adw-border: #39393d;
+  --adw-outline: #454545;
+  /* Accent (Adwaita blue) */
+  --adw-accent: #3584e4; --adw-on-accent: #ffffff; --adw-accent-hover: #62a0ea; --adw-accent-text: #62a0ea;
+  --adw-accent-container: #1a5fb4; --adw-on-accent-container: #ffffff; --adw-selection-bg: #1a5fb4;
+  --adw-on-selection: #ffffff;
+  /* Semantic colors */
+  --adw-error: #f66151; --adw-error-bg: #c01c28; --adw-warning: #f8e45c; --adw-warning-bg: #cd9309;
+  --adw-success: #8ff0a4; --adw-success-bg: #26a269;
+  /* Shape and typography */
+  --adw-radius: 9px; --adw-pill: 9999px;
+  --adw-font: "Adwaita Sans", "Cantarell", "Ubuntu", "Noto Sans", sans-serif;
+  color-scheme: dark !important;
+}
+
+/* ---------- 2. Light palette (adw-gtk3) ----------
+   WebKitGTK derives prefers-color-scheme from the GTK theme name, so
+   adw-gtk3-dark forces "dark" even when CVR is in light mode. Instead, key
+   off the inline --background-color that useCustomTheme updates on <html>
+   whenever the app's mode changes (#ECECEC light, #2E303D dark). */
+:scope[style*="--background-color: #ECECEC" i],
+:root[style*="--background-color: #ECECEC" i] {
+  /* Surfaces */
+  --adw-window-bg: #fafafb; --adw-view-bg: #ffffff; --adw-header-bg: #ffffff; --adw-sidebar-bg: #ebebed;
+  --adw-sidebar-backdrop: #f2f2f4; --adw-dialog-bg: #fafafb; --adw-card-bg: #ffffff; --adw-dialog-card: #ffffff;
+  --adw-dialog-card-hover: #f3f3f5; --adw-raised-bg: #deddda; --adw-hover-bg: #ebebed;
+  /* Text and borders */
+  --adw-fg: #333334; --adw-fg-muted: #5e5c64; --adw-fg-hover: #241f31; --adw-border: #deddda;
+  --adw-outline: #c0bfbc;
+  /* Accent (Adwaita blue) */
+  --adw-accent: #3584e4; --adw-on-accent: #ffffff; --adw-accent-hover: #1c71d8; --adw-accent-text: #1c71d8;
+  --adw-accent-container: #dceaff; --adw-on-accent-container: #1a5fb4; --adw-selection-bg: #99c1f1;
+  --adw-on-selection: #143252;
+  /* Semantic colors */
+  --adw-error: #c01c28; --adw-error-bg: #e01b24; --adw-warning: #a56600; --adw-warning-bg: #e5a50a;
+  --adw-success: #006d35; --adw-success-bg: #2ec27e;
+  color-scheme: light !important;
+}
+
+/* ---------- 3. Clash Verge Rev runtime variables ----------
+   The app sets these inline on <html>, so !important is needed to override them. */
+:scope,
+:root {
+  --background-color: var(--adw-view-bg) !important; --divider-color: var(--adw-border) !important;
+  --window-border-color: var(--adw-outline) !important; --primary-main: var(--adw-accent) !important;
+  --background-color-alpha: rgba(53, 132, 228, 0.12) !important;
+  --selection-color: var(--adw-on-accent) !important; --scroller-color: var(--adw-outline) !important;
+  --scrollbar-bg: transparent !important; --scrollbar-thumb: var(--adw-outline) !important;
+  --border-radius: var(--adw-radius) !important;
+}
+
+/* ---------- 4. Base elements ---------- */
+body { font-family: var(--adw-font) !important; color: var(--adw-fg) !important; background-color: var(--adw-window-bg) !important; -webkit-font-smoothing: antialiased; }
+::selection { background-color: var(--adw-accent) !important; color: var(--adw-on-accent) !important; }
+::-webkit-scrollbar { width: 8px !important; height: 8px !important; background: transparent !important; }
+::-webkit-scrollbar-thumb {
+  background: var(--adw-outline) !important;
+  border: 2px solid transparent !important;
+  background-clip: content-box !important;
+  border-radius: var(--adw-pill) !important;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--adw-fg-muted) !important; background-clip: content-box !important; }
+::-webkit-scrollbar-corner { background: transparent !important; }
+
+/* ---------- 5. Window frame and navigation ---------- */
+.MuiPaper-root { background-color: var(--adw-view-bg) !important; color: var(--adw-fg) !important; }
+.layout.MuiPaper-root { background-color: var(--adw-window-bg) !important; color: var(--adw-fg) !important; border: 1px solid var(--adw-border) !important; border-radius: 12px !important; }
+.layout-content__left,
+.layout.layout--nav-collapsed .layout-content__left {
+  background-color: var(--adw-sidebar-bg) !important;
+  color: var(--adw-fg) !important;
+  border-right: 1px solid var(--adw-border) !important;
+}
+.the_titlebar, .base-page > header { background-color: var(--adw-header-bg) !important; color: var(--adw-fg) !important; border-bottom: 1px solid var(--adw-border) !important; }
+.the_titlebar { height: 38px !important; }
+/* Linux: drop .the-content's top: 5px offset so the header sits flush with the window edge. */
+.linux.layout .layout-content__right .the-content { top: 0 !important; }
+.base-page > header .MuiTypography-root { font-family: var(--adw-font) !important; color: var(--adw-fg) !important; font-weight: 700 !important; }
+.the-logo, .the-bar { color: var(--adw-fg) !important; background-color: transparent !important; }
+/* BasePage sets #1e1f27 inline; map it to the view background color. */
+.base-page > .base-container, .base-page > .base-container > section { background-color: var(--adw-view-bg) !important; color: var(--adw-fg) !important; }
+.the-menu .MuiListItem-root { padding: 2px 8px !important; }
+.the-menu .MuiListItemButton-root {
+  border-radius: var(--adw-radius) !important;
+  margin: 2px 8px !important;
+  padding: 7px 12px !important;
+  color: var(--adw-fg) !important;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.the-menu .MuiListItemButton-root:hover { background-color: var(--adw-hover-bg) !important; }
+.the-menu .MuiListItemButton-root .MuiListItemText-primary { color: var(--adw-fg) !important; font-weight: 600 !important; }
+.the-menu .MuiListItemButton-root .MuiListItemIcon-root { color: var(--adw-fg-muted) !important; }
+.the-menu .MuiListItemButton-root:hover .MuiListItemIcon-root { color: var(--adw-fg) !important; }
+.the-menu .MuiListItemButton-root.Mui-selected,
+.the-menu .MuiListItemButton-root.Mui-selected:hover {
+  background-color: var(--adw-accent) !important;
+  color: var(--adw-on-accent) !important;
+}
+.the-menu .MuiListItemButton-root.Mui-selected .MuiListItemText-primary,
+.the-menu .MuiListItemButton-root.Mui-selected .MuiListItemIcon-root {
+  color: var(--adw-on-accent) !important;
+  font-weight: 700 !important;
+}
+.the-newbtn.MuiButton-root {
+  border-radius: var(--adw-pill) !important;
+  border: 1px solid var(--adw-accent) !important;
+  color: var(--adw-accent-text) !important;
+  background-color: transparent !important;
+}
+.the-newbtn.MuiButton-root:hover { background-color: var(--adw-accent-container) !important; color: var(--adw-on-accent-container) !important; }
+
+/* ---------- 6. Dialogs, menus, and popovers ---------- */
+body .MuiDialog-paper,
+.MuiMenu-paper,
+.MuiPopover-paper {
+  background-color: var(--adw-dialog-bg) !important;
+  color: var(--adw-fg) !important;
+  border: 1px solid var(--adw-border) !important;
+  border-radius: 12px !important;
+}
+.MuiBackdrop-root { background-color: rgba(0, 0, 0, 0.45) !important; }
+.MuiDialogTitle-root { color: var(--adw-fg) !important; font-weight: 700 !important; font-family: var(--adw-font) !important; }
+.MuiDialogContent-root, .MuiDialogContentText-root { color: var(--adw-fg-muted) !important; }
+.MuiTooltip-tooltip {
+  background-color: var(--adw-raised-bg) !important;
+  color: var(--adw-fg) !important;
+  border: 1px solid var(--adw-border) !important;
+  border-radius: 6px !important;
+  font-family: var(--adw-font) !important;
+  font-size: 12px !important;
+}
+.MuiDivider-root { border-color: var(--adw-border) !important; }
+.MuiAlert-root {
+  background-color: var(--adw-card-bg) !important;
+  color: var(--adw-fg) !important;
+  border: 1px solid var(--adw-outline) !important;
+  border-radius: var(--adw-radius) !important;
+}
+.MuiAlert-standardSuccess { border-color: var(--adw-success-bg) !important; color: var(--adw-success) !important; }
+.MuiAlert-standardError { border-color: var(--adw-error-bg) !important; color: var(--adw-error) !important; }
+.MuiAlert-standardWarning { border-color: var(--adw-warning-bg) !important; color: var(--adw-warning) !important; }
+.MuiSnackbarContent-root {
+  background-color: var(--adw-dialog-bg) !important;
+  color: var(--adw-fg) !important;
+  border: 1px solid var(--adw-outline) !important;
+  border-radius: var(--adw-radius) !important;
+  font-family: var(--adw-font) !important;
+}
+
+/* ---------- 7. Buttons ---------- */
+.MuiButton-root {
+  border-radius: var(--adw-pill) !important;
+  font-family: var(--adw-font) !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+.MuiButton-contained, .MuiButton-containedPrimary { background-color: var(--adw-accent) !important; color: var(--adw-on-accent) !important; }
+.MuiButton-contained:hover, .MuiButton-containedPrimary:hover { background-color: var(--adw-accent-hover) !important; }
+.MuiButton-outlined, .MuiButton-outlinedPrimary { background-color: transparent !important; color: var(--adw-fg) !important; border: 1px solid var(--adw-outline) !important; }
+.MuiButton-outlined:hover, .MuiButton-outlinedPrimary:hover { background-color: var(--adw-hover-bg) !important; border-color: var(--adw-accent) !important; }
+.MuiButton-text, .MuiButton-textPrimary { color: var(--adw-accent-text) !important; }
+.MuiButton-text:hover, .MuiButton-textPrimary:hover { background-color: var(--adw-hover-bg) !important; }
+.MuiButton-outlinedError, .MuiButton-containedError { background-color: var(--adw-error-bg) !important; color: #ffffff !important; border-color: var(--adw-error-bg) !important; }
+.MuiButton-root.Mui-disabled { background-color: var(--adw-card-bg) !important; color: var(--adw-fg-muted) !important; border-color: var(--adw-border) !important; opacity: 0.6 !important; }
+.MuiIconButton-root { border-radius: var(--adw-pill) !important; color: var(--adw-fg-muted) !important; }
+.MuiIconButton-root:hover { background-color: var(--adw-hover-bg) !important; color: var(--adw-fg) !important; }
+.MuiToggleButton-root { border-radius: var(--adw-radius) !important; border: 1px solid var(--adw-outline) !important; color: var(--adw-fg-muted) !important; }
+.MuiToggleButton-root:hover { background-color: var(--adw-hover-bg) !important; color: var(--adw-fg) !important; }
+.MuiToggleButton-root.Mui-selected { background-color: var(--adw-accent-container) !important; color: var(--adw-on-accent-container) !important; border-color: var(--adw-accent) !important; }
+
+/* ---------- 8. Inputs and dropdowns ---------- */
+.MuiInputBase-root,
+.MuiOutlinedInput-root {
+  background-color: var(--adw-view-bg) !important;
+  color: var(--adw-fg) !important;
+  border-radius: var(--adw-radius) !important;
+  font-family: var(--adw-font) !important;
+}
+.MuiInputBase-input { color: var(--adw-fg) !important; }
+.MuiInputBase-input::placeholder { color: var(--adw-fg-muted) !important; opacity: 1 !important; }
+.MuiOutlinedInput-notchedOutline { border-color: var(--adw-outline) !important; }
+.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline { border-color: var(--adw-fg-muted) !important; }
+.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline { border-color: var(--adw-accent) !important; border-width: 2px !important; }
+.MuiInputLabel-root { color: var(--adw-fg-muted) !important; }
+.MuiInputLabel-root.Mui-focused { color: var(--adw-accent-text) !important; }
+.MuiSelect-icon { color: var(--adw-fg-muted) !important; }
+.MuiMenuItem-root { color: var(--adw-fg) !important; font-family: var(--adw-font) !important; }
+.MuiMenuItem-root:hover { background-color: var(--adw-hover-bg) !important; }
+.MuiMenuItem-root.Mui-selected, .MuiAutocomplete-option[aria-selected="true"] { background-color: var(--adw-accent-container) !important; color: var(--adw-on-accent-container) !important; }
+
+/* ---------- 9. Switches, checkboxes, sliders, and progress ---------- */
+/* Keep the switch thumb consistent with other on-accent foregrounds. */
+.MuiSwitch-switchBase.Mui-checked { color: var(--adw-accent) !important; }
+.MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track { background-color: var(--adw-accent) !important; opacity: 1 !important; border: 0 !important; }
+.MuiSwitch-switchBase.Mui-checked .MuiSwitch-thumb { color: var(--adw-on-accent) !important; }
+.MuiSwitch-switchBase.Mui-focusVisible .MuiSwitch-thumb { color: var(--adw-accent) !important; box-shadow: 0 0 0 6px var(--adw-accent-container) !important; }
+.MuiSwitch-track { background-color: var(--adw-outline) !important; opacity: 1 !important; }
+.MuiCheckbox-root, .MuiRadio-root { color: var(--adw-fg-muted) !important; }
+.MuiCheckbox-root.Mui-checked, .MuiRadio-root.Mui-checked { color: var(--adw-accent) !important; }
+.MuiSlider-rail { background-color: var(--adw-outline) !important; }
+.MuiSlider-track { background-color: var(--adw-accent) !important; }
+.MuiSlider-thumb { color: var(--adw-accent) !important; border: 2px solid var(--adw-view-bg) !important; }
+.MuiLinearProgress-root { background-color: var(--adw-card-bg) !important; }
+.MuiLinearProgress-bar { background-color: var(--adw-accent) !important; }
+.MuiCircularProgress-colorPrimary { color: var(--adw-accent) !important; }
+
+/* ---------- 10. Tabs, chips, badges, lists, and tables ---------- */
+.MuiTabs-root { border-bottom: 1px solid var(--adw-border) !important; }
+.MuiTab-root {
+  color: var(--adw-fg-muted) !important;
+  font-family: var(--adw-font) !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  border-radius: var(--adw-radius) !important;
+}
+.MuiTab-root.Mui-selected { color: var(--adw-accent-text) !important; }
+.MuiTabs-indicator { background-color: var(--adw-accent) !important; height: 3px !important; border-radius: 3px 3px 0 0 !important; }
+.MuiChip-root {
+  background-color: var(--adw-card-bg) !important;
+  color: var(--adw-fg) !important;
+  border: 1px solid var(--adw-outline) !important;
+  border-radius: var(--adw-pill) !important;
+  font-family: var(--adw-font) !important;
+}
+.MuiChip-clickable:hover { background-color: var(--adw-hover-bg) !important; }
+.MuiChip-colorPrimary { background-color: var(--adw-accent-container) !important; color: var(--adw-on-accent-container) !important; border-color: transparent !important; }
+.MuiChip-colorSuccess { background-color: var(--adw-success-bg) !important; color: #ffffff !important; border-color: transparent !important; }
+.MuiChip-colorError { background-color: var(--adw-error-bg) !important; color: #ffffff !important; border-color: transparent !important; }
+.MuiBadge-badge { background-color: var(--adw-accent) !important; color: var(--adw-on-accent) !important; font-weight: 700 !important; }
+.MuiListSubheader-root {
+  background-color: var(--adw-sidebar-backdrop) !important;
+  color: var(--adw-fg-muted) !important;
+  font-family: var(--adw-font) !important;
+  font-weight: 700 !important;
+}
+.MuiAccordion-root,
+.MuiCard-root {
+  background-color: var(--adw-card-bg) !important;
+  color: var(--adw-fg) !important;
+  border: 1px solid var(--adw-border) !important;
+  border-radius: var(--adw-radius) !important;
+}
+.MuiTableCell-root { border-color: var(--adw-border) !important; color: var(--adw-fg) !important; font-family: var(--adw-font) !important; }
+.MuiTableHead .MuiTableCell-root { color: var(--adw-fg-muted) !important; font-weight: 700 !important; }
+.MuiTableRow:hover { background-color: var(--adw-hover-bg) !important; }
+.MuiTypography-root { font-family: var(--adw-font) !important; }
+.MuiTypography-colorTextSecondary { color: var(--adw-fg-muted) !important; }
+
+/* ---------- 11. Cards, proxy groups, and settings ---------- */
+/* Override the hard-coded #282A36 / #24252F values coming from Emotion. */
+.base-content .MuiGrid-root > .MuiBox-root,
+.base-content [aria-selected] {
+  background-color: var(--adw-card-bg) !important;
+  border: 1px solid var(--adw-border) !important;
+  border-radius: var(--adw-radius) !important;
+}
+.base-content [aria-selected="true"] { border-left: 3px solid var(--adw-accent) !important; }
+.base-content .MuiList-root .MuiListItemButton-root {
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: var(--adw-radius) !important;
+  color: var(--adw-fg) !important;
+}
+.base-content .MuiList-root .MuiListItemButton-root:hover { background-color: var(--adw-hover-bg) !important; }
+/* StickyVirtualList: put the divider on the absolute child of the pointer-events: none overlay. */
+.base-container.no-padding div[style*="pointer-events: none"][style*="z-index: 10"] > div[style*="position: absolute"] { border-bottom: 1px solid var(--adw-border) !important; }
+/* Group header (inline border-radius: 8px) gets an elevated surface. */
+.base-content .MuiListItemButton-root[style*="border-radius: 8px"],
+.base-container.no-padding .MuiListItemButton-root[style*="border-radius: 8px"] {
+  background-color: var(--adw-dialog-bg) !important;
+  border: 1px solid var(--adw-border) !important;
+  border-radius: var(--adw-radius) !important;
+  color: var(--adw-fg) !important;
+  min-height: 56px !important;
+}
+.base-content div[style*="padding: 4px 8px"] { padding-top: 8px !important; padding-bottom: 8px !important; }
+.base-container.no-padding .MuiListItemButton-root {
+  background-color: var(--adw-card-bg) !important;
+  border: 1px solid var(--adw-border) !important;
+  border-radius: var(--adw-radius) !important;
+  color: var(--adw-fg) !important;
+}
+.base-container.no-padding .MuiListItemButton-root:hover { background-color: var(--adw-hover-bg) !important; }
+.base-container.no-padding .MuiListItemButton-root.Mui-selected {
+  background-color: var(--adw-selection-bg) !important;
+  border-color: var(--adw-accent) !important;
+  color: var(--adw-on-selection) !important;
+}
+/* Settings: style MuiListSubheader headings like Home's 38x38 icon badges. */
+.base-content .MuiListSubheader-root {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  min-height: 54px !important;
+  padding: 8px 16px !important;
+  margin: 0 0 4px !important;
+  background-color: transparent !important;
+  color: var(--adw-fg) !important;
+  font-family: var(--adw-font) !important;
+  font-size: 18px !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+  border-bottom: 1px solid var(--adw-border) !important;
+}
+.base-content .MuiListSubheader-root::before {
+  content: "" !important;
+  flex: 0 0 38px !important;
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 12px !important;
+  background-color: rgba(53, 132, 228, 0.12) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233584e4' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 17h16M9 4v6M15 14v6'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 22px 22px !important;
+}
+
+/* ---------- 12. Rule editor ---------- */
+/* RuleItem: remove Paper's gradient overlay and use solid surfaces. */
+.MuiPaper-root, body .MuiDialog-paper { background-image: none !important; }
+.MuiDialog-paper .MuiListItemText-primary { color: var(--adw-fg) !important; }
+.MuiDialog-paper .MuiListItem-root.MuiListItem-dense {
+  background: var(--adw-dialog-card) !important;
+  border: 1px solid var(--adw-outline) !important;
+  border-radius: var(--adw-radius) !important;
+  color: var(--adw-fg) !important;
+}
+.MuiDialog-paper .MuiListItem-root.MuiListItem-dense:hover { background: var(--adw-dialog-card-hover) !important; border-color: var(--adw-fg-muted) !important; }
+.MuiDialog-paper .MuiListItem-root.MuiListItem-dense .MuiTypography-colorTextSecondary { color: var(--adw-fg-hover) !important; }
+/* Rules marked for deletion (Undo icon) or newly added (VerticalAlign icon). */
+.MuiDialog-paper .MuiListItem-root.MuiListItem-dense:has([data-testid="UndoRoundedIcon"]) { background: rgba(192, 28, 40, 0.28) !important; border-color: var(--adw-error-bg) !important; }
+.MuiDialog-paper .MuiListItem-root.MuiListItem-dense:has([data-testid^="VerticalAlign"]) { border-left: 3px solid var(--adw-accent) !important; }
+
+/* ---------- 13. Button groups ---------- */
+/* ButtonGroup: space the buttons apart and give each its own pill outline. */
+.MuiButtonGroup-root { gap: 8px !important; border: none !important; border-radius: 0 !important; }
+.MuiButtonGroup-root .MuiButtonGroup-grouped { margin: 0 !important; border: 1px solid var(--adw-outline) !important; border-radius: var(--adw-pill) !important; }

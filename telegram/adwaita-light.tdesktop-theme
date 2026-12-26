@@ -1,0 +1,476 @@
+// Adwaita Light theme for Telegram Desktop
+// Palette: libadwaita / adw-gtk3 light surfaces, accent #3584e4 (on-accent #ffffff).
+// Based on Telegram Desktop's official day-custom-base palette (all 469 constants).
+// Install: Settings -> Chat Settings -> Choose from file (reloaded on each launch),
+//          or open the .tdesktop-theme file inside Telegram Desktop.
+// Plain palette only (no wallpaper); chat background falls back to windowBg.
+
+windowBg: #fafafb; // white: fallback for background
+windowFg: #333334; // black: fallback for text
+windowBgOver: #ebebed; // light gray: fallback for background with mouse over
+windowBgRipple: #deddda; // darker gray: fallback for ripple effect
+windowFgOver: #241f31; // black: fallback for text with mouse over
+windowSubTextFg: #5e5c64; // gray: fallback for additional text
+windowSubTextFgOver: #241f31; // darker gray: fallback for additional text with mouse over
+windowBoldFg: #241f31; // dark gray: fallback for bold text
+windowBoldFgOver: #241f31; // dark gray: fallback for bold text with mouse over
+windowBgActive: #3584e4; // bright accent: fallback for accent filled active areas
+windowFgActive: #ffffff; // white: fallback for text on active areas
+windowActiveTextFg: #1c71d8; // online accent: fallback for active text like online status
+windowShadowFg: #000000; // black: fallback for shadow
+windowShadowFgFallback: #deddda; // gray: fallback for shadow without opacity
+shadowFg: #00000000; // most shadows (including opacity); transparent for flat menu dividers
+slideFadeOutBg: #0000003c; // slide animation (chat to profile) fade out filling
+slideFadeOutShadowFg: windowShadowFg; // slide animation (chat to profile) fade out right section shadow
+imageBg: #000000; // image background fallback (when photo size is less than minimum allowed)
+imageBgTransparent: #ffffff; // image background when displaying an image with opacity where no opacity is needed
+activeButtonBg: #3584e4; // default active button background
+activeButtonBgOver: #1c71d8; // default active button background with mouse over
+activeButtonBgRipple: #1a5fb4; // default active button ripple effect
+activeButtonFg: #ffffff; // default active button text
+activeButtonFgOver: #ffffff; // default active button text with mouse over
+activeButtonSecondaryFg: #dceaff; // default active button additional text (selected messages counter in forward / delete buttons)
+activeButtonSecondaryFgOver: #dceaff; // default active button additional text with mouse over
+activeLineFg: #3584e4; // default active line (like code input field bottom border when you log in and field is focused)
+activeLineFgError: #c01c28; // default active line for error state (like code input field bottom border when you log in and you've entered incorrect code)
+lightButtonBg: #fafafb; // default light button background (like buttons in boxes)
+lightButtonBgOver: #ebebed; // default light button background with mouse over
+lightButtonBgRipple: #deddda; // default light button ripple effect
+lightButtonFg: #1c71d8; // default light button text
+lightButtonFgOver: #1a5fb4; // default light button text with mouse over
+attentionButtonFg: #c01c28; // default attention button text (like confirm button on log out)
+attentionButtonFgOver: #c01c28; // default attention button text with mouse over
+attentionButtonBgOver: #e01b2433; // default attention button background with mouse over
+attentionButtonBgRipple: #e01b244d; // default attention button ripple effect
+outlineButtonBg: #fafafb; // default left outlined button background (like shared media links in profiles)
+outlineButtonBgOver: #ebebed; // default left outlined button background with mouse over
+outlineButtonOutlineFg: #3584e4; // default left outlined button left outline border
+outlineButtonBgRipple: #deddda; // default left outlined button ripple effect
+menuBg: #ffffff; // default popup menu background
+menuBgOver: #ebebed; // default popup menu item background with mouse over
+menuBgRipple: #deddda; // default popup menu item ripple effect
+menuIconFg: #5e5c64; // default popup menu item icon (like main menu)
+menuIconFgOver: #241f31; // default popup menu item icon with mouse over
+menuSubmenuArrowFg: #5e5c64; // default popup menu submenu arrow icon (like in message field context menu in case of RTL system language)
+menuFgDisabled: #9a9996; // default popup menu item disabled text (like unavailable items in message field context menu)
+menuSeparatorFg: #deddda; // default popup menu separator (like in message field context menu)
+scrollBarBg: #00000053; // default scroll bar current rectangle, the bar itself (like in chats list)
+scrollBarBgOver: #0000007a; // default scroll bar current rectangle with mouse over it
+scrollBg: #0000001a; // default scroll bar background
+scrollBgOver: #0000002c; // default scroll bar background with mouse over the scroll bar
+smallCloseIconFg: #5e5c64; // small X icon (like in Show all sessions box to the right for sessions termination)
+smallCloseIconFgOver: #241f31; // small X icon with mouse over
+radialFg: #1c71d8; // default radial loader line (like in Media Viewer when loading a photo)
+radialBg: #00000056; // default radial loader background (like in Media Viewer when loading a photo)
+placeholderFg: #5e5c64; // default input field placeholder when field is not focused (like in phone input field when you log in)
+placeholderFgActive: #9a9996; // default input field placeholder when field is focused
+inputBorderFg: #c0bfbc; // default input field bottom border (like in code input field when you log in and field is not focused)
+filterInputBorderFg: #3584e4; // default rounded input field border (like in chats list search field when field is focused)
+filterInputInactiveBg: #fafafb; // default rounded input field background (like in chats list search field when field is inactive)
+checkboxFg: #c0bfbc; // default unchecked checkbox rounded rectangle (and also emoji category icons)
+sliderBgInactive: #fafafb; // default slider not active bar (like in Settings when you choose interface scale or custom notifications count)
+sliderBgActive: #3584e4; // default slider active bar (like in Settings when you choose interface scale or custom notifications count)
+tooltipBg: #deddda; // tooltip background (like when you put mouse over the message timestamp and wait)
+tooltipFg: #333334; // tooltip text
+tooltipBorderFg: #c0bfbc; // tooltip border
+titleShadow: #00000000; // one pixel line shadow at the bottom of custom window title
+titleBg: #fafafb; // custom window title background when window is inactive
+titleBgActive: #ffffff; // custom window title background when window is active
+titleButtonBg: #fafafb; // custom window title minimize/maximize/restore button background when window is inactive (Windows only)
+titleButtonFg: #5e5c64; // custom window title minimize/maximize/restore button icon when window is inactive (Windows only)
+titleButtonBgOver: #ebebed; // custom window title minimize/maximize/restore button background with mouse over when window is inactive (Windows only)
+titleButtonFgOver: #333334; // custom window title minimize/maximize/restore button icon with mouse over when window is inactive (Windows only)
+titleButtonBgActive: #ffffff; // custom window title minimize/maximize/restore button background when window is active (Windows only)
+titleButtonFgActive: #5e5c64; // custom window title minimize/maximize/restore button icon when window is active (Windows only)
+titleButtonBgActiveOver: #deddda; // custom window title minimize/maximize/restore button background with mouse over when window is active (Windows only)
+titleButtonFgActiveOver: #333334; // custom window title minimize/maximize/restore button icon with mouse over when window is active (Windows only)
+titleButtonCloseBg: #fafafb; // custom window title close button background when window is inactive (Windows only)
+titleButtonCloseFg: #5e5c64; // custom window title close button icon when window is inactive (Windows only)
+titleButtonCloseBgOver: #e01b24; // custom window title close button background with mouse over when window is inactive (Windows only)
+titleButtonCloseFgOver: #ffffff; // custom window title close button icon with mouse over when window is inactive (Windows only)
+titleButtonCloseBgActive: #ffffff; // custom window title close button background when window is active (Windows only)
+titleButtonCloseFgActive: #5e5c64; // custom window title close button icon when window is active (Windows only)
+titleButtonCloseBgActiveOver: #e01b24; // custom window title close button background with mouse over when window is active (Windows only)
+titleButtonCloseFgActiveOver: #ffffff; // custom window title close button icon with mouse over when window is active (Windows only)
+titleFg: #5e5c64; // custom window title text when window is inactive (macOS only)
+titleFgActive: #333334; // custom window title text when window is active (macOS only)
+trayCounterBg: #e01b24; // tray icon counter background
+trayCounterBgMute: #9a9996; // tray icon counter background if all unread messages are muted
+trayCounterFg: #ffffff; // tray icon counter text
+trayCounterBgMacInvert: #ffffff; // tray icon counter background when tray icon is pressed or when dark theme of macOS is used (macOS only)
+trayCounterFgMacInvert: #ffffff01; // tray icon counter text when tray icon is pressed or when dark theme of macOS is used (macOS only)
+layerBg: #0000007f; // box and main menu background layer fade
+cancelIconFg: #5e5c64; // default for settings close icon and box search cancel icon
+cancelIconFgOver: #241f31; // default for settings close icon and box search cancel icon with mouse over
+boxBg: #fafafb; // box background
+boxTextFg: #333334; // box text
+boxTextFgGood: #006d35; // accepted box text (like when choosing username that is not occupied)
+boxTextFgError: #c01c28; // rejecting box text (like when choosing username that is occupied)
+boxTitleFg: #333334; // box title text
+boxSearchBg: #fafafb; // box search field background (like in contacts box)
+boxTitleAdditionalFg: #5e5c64; // box title additional text (like in create group box when you see chosen members count)
+boxTitleCloseFg: cancelIconFg; // settings close icon and box search cancel icon (like in contacts box)
+boxTitleCloseFgOver: cancelIconFgOver; // settings close icon and box search cancel icon (like in contacts box) with mouse over
+membersAboutLimitFg: #5e5c64; // text in channel members box about the limit (max 200 last members are shown)
+contactsBg: #fafafb; // contacts (and some other) box row background
+contactsBgOver: #ebebed; // contacts (and some other) box row background with mouse over
+contactsNameFg: boxTextFg; // contacts (and some other) box row name text
+contactsStatusFg: #5e5c64; // contacts (and some other) box row additional text (like last seen stamp)
+contactsStatusFgOver: #241f31; // contacts (and some other) box row additional text (like last seen stamp) with mouse over
+contactsStatusFgOnline: #1c71d8; // contacts (and some other) box row active additional text (like online status)
+photoCropFadeBg: layerBg; // avatar crop box fade background (when choosing a new photo in Settings or for a group)
+photoCropPointFg: #ffffff7f; // avatar crop box corner rectangles (when choosing a new photo in Settings or for a group)
+callArrowFg: #1c71d8; // received phone call arrow (in calls list box)
+callArrowMissedFg: #c01c28; // missed phone call arrow (in calls list box)
+introBg: #fafafb; // login background
+introTitleFg: #333334; // login title text
+introDescriptionFg: #5e5c64; // login description text
+introErrorFg: #c01c28; // login error text (like when providing a wrong log in code)
+introCoverTopBg: #dceaff; // intro gradient top (from)
+introCoverBottomBg: #99c1f1; // intro gradient bottom (to)
+introCoverIconsFg: #1c71d8; // intro cloud graphics
+introCoverPlaneTrace: #1c71d8; // intro plane traces
+introCoverPlaneInner: #ffffff; // intro plane part
+introCoverPlaneOuter: #c0bfbc; // intro plane part
+introCoverPlaneTop: #ffffff; // intro plane part
+dialogsMenuIconFg: #5e5c64; // main menu and lock telegram icon
+dialogsMenuIconFgOver: #333334; // main menu and lock telegram icon with mouse over
+dialogsBg: #ebebed; // chat list background
+dialogsNameFg: #333334; // chat list name text
+dialogsChatIconFg: #333334; // chat list group or channel icon
+dialogsDateFg: #5e5c64; // chat list date text
+dialogsTextFg: #5e5c64; // chat list message text
+dialogsTextFgService: #1c71d8; // chat list group sender name text (or media message type text)
+dialogsDraftFg: #c01c28; // chat list draft label
+dialogsVerifiedIconBg: #3584e4; // chat list verified icon background
+dialogsVerifiedIconFg: #ffffff; // chat list verified icon check
+dialogsSendingIconFg: #5e5c64; // chat list sending message icon (clock)
+dialogsSentIconFg: #1c71d8; // chat list sent message tick / double tick icon
+dialogsUnreadBg: #3584e4; // chat list unread badge background for not muted chat
+dialogsUnreadBgMuted: #77767b; // chat list unread badge background for muted chat
+dialogsUnreadFg: #ffffff; // chat list unread badge text
+dialogsBgOver: #deddda; // chat list background with mouse over
+dialogsOnlineBadgeFg: #1c71d8; // chat list online status
+dialogsNameFgOver: #241f31; // chat list name text with mouse over
+dialogsChatIconFgOver: dialogsNameFgOver; // chat list group or channel icon with mouse over
+dialogsDateFgOver: #241f31; // chat list date text with mouse over
+dialogsTextFgOver: #241f31; // chat list message text with mouse over
+dialogsTextFgServiceOver: #1c71d8; // chat list group sender name text with mouse over
+dialogsDraftFgOver: dialogsDraftFg; // chat list draft label with mouse over
+dialogsVerifiedIconBgOver: #1c71d8; // chat list verified icon background with mouse over
+dialogsVerifiedIconFgOver: #ffffff; // chat list verified icon check with mouse over
+dialogsSendingIconFgOver: dialogsSendingIconFg; // chat list sending message icon (clock) with mouse over
+dialogsSentIconFgOver: #1a5fb4; // chat list sent message tick / double tick icon with mouse over
+dialogsUnreadBgOver: #1c71d8; // chat list unread badge background for not muted chat with mouse over
+dialogsUnreadBgMutedOver: #5e5c64; // chat list unread badge background for muted chat with mouse over
+dialogsUnreadFgOver: #ffffff; // chat list unread badge text with mouse over
+dialogsBgActive: #3584e4; // chat list background for current (active) chat
+dialogsNameFgActive: #ffffff; // chat list name text for current (active) chat
+dialogsChatIconFgActive: #ffffff; // chat list group or channel icon for current (active) chat
+dialogsDateFgActive: #dceaff; // chat list date text for current (active) chat
+dialogsTextFgActive: #dceaff; // chat list message text for current (active) chat
+dialogsTextFgServiceActive: #dceaff; // chat list group sender name text for current (active) chat
+dialogsDraftFgActive: #dceaff; // chat list draft label for current (active) chat
+dialogsVerifiedIconBgActive: #dceaff; // chat list verified icon background for current (active) chat
+dialogsVerifiedIconFgActive: #1a5fb4; // chat list verified icon check for current (active) chat
+dialogsSendingIconFgActive: #ffffffaa; // chat list sending message icon (clock) for current (active) chat
+dialogsSentIconFgActive: #ffffff; // chat list sent message tick / double tick icon for current (active) chat
+dialogsUnreadBgActive: #ffffff; // chat list unread badge background for not muted chat for current (active) chat
+dialogsUnreadBgMutedActive: #99c1f1; // chat list unread badge background for muted chat for current (active) chat
+dialogsUnreadFgActive: #143252; // chat list unread badge text for current (active) chat
+dialogsOnlineBadgeFgActive: #ffffff; // chat list online status for current (active) chat
+dialogsRippleBg: #c0bfbc;
+dialogsRippleBgActive: #1c71d8;
+dialogsForwardBg: #dceaff; // forwarding panel background (when forwarding messages in the smallest window size)
+dialogsForwardFg: #1a5fb4; // forwarding panel text (when forwarding messages in the smallest window size)
+searchedBarBg: #ffffff; // search results bar background (in chats list, contacts box..)
+searchedBarFg: #333334; // search results bar text (in chats list, contacts box..)
+topBarBg: #ffffff; // top bar background (in chat view, media overview..)
+emojiPanBg: #fafafb; // emoji panel background
+emojiPanCategories: #fafafb; // emoji panel categories background
+emojiPanHeaderFg: #5e5c64; // emoji panel section header text
+emojiPanHeaderBg: #fafafb; // emoji panel section header background
+stickerPanDeleteBg: #000000cc; // delete X button background for custom sent stickers in stickers panel (legacy)
+stickerPanDeleteFg: #ffffff; // delete X button icon for custom sent stickers in stickers panel (legacy)
+stickerPreviewBg: #000000b0; // sticker and GIF preview background (when you press and hold on a sticker)
+historyTextInFg: #333334; // inbox message text
+historyTextInFgSelected: #143252; // inbox message selected text or text in a selected message
+historyTextOutFg: #333334; // outbox message text
+historyTextOutFgSelected: #143252; // outbox message selected text or text in a selected message
+historyLinkInFg: #1c71d8; // inbox message link
+historyLinkInFgSelected: #143252; // inbox message link in a selected text or message
+historyLinkOutFg: #1c71d8; // outbox message link
+historyLinkOutFgSelected: #143252; // outbox message link in a selected text or message
+historyFileNameInFg: #333334; // inbox media filename text
+historyFileNameInFgSelected: #143252; // inbox media filename text in a selected message
+historyFileNameOutFg: #333334; // outbox media filename text
+historyFileNameOutFgSelected: #143252; // outbox media filename text in a selected message
+historyOutIconFg: #1c71d8; // outbox message tick / double tick icon
+historyOutIconFgSelected: #143252; // outbox message tick / double tick icon in a selected message
+historyIconFgInverted: #ffffff; // media message tick / double tick icon (like in sent photo)
+historySendingOutIconFg: #1c71d8; // outbox sending message icon (clock)
+historySendingInIconFg: #5e5c64; // inbox sending message icon (clock) (like in sent messages to yourself or in sent messages to a channel)
+historySendingInvertedIconFg: #ffffffc8; // media sending message icon (clock) (like in sent photo)
+historyCallArrowInFg: #1c71d8; // received phone call arrow
+historyCallArrowInFgSelected: #143252; // received phone call arrow in a selected message
+historyCallArrowMissedInFg: #c01c28; // missed phone call arrow
+historyCallArrowMissedInFgSelected: #c01c28; // missed phone call arrow in a selected message
+historyCallArrowOutFg: #333334; // outgoing phone call arrow
+historyCallArrowOutFgSelected: #143252; // outgoing phone call arrow
+historyUnreadBarBg: #dceaff; // new unread messages bar background
+historyUnreadBarBorder: #c0bfbc; // new unread messages bar shadow
+historyUnreadBarFg: #1a5fb4; // new unread messages bar text
+historyForwardChooseBg: #0000004c; // forwarding messages in a large window size "choose recipient" background
+historyForwardChooseFg: #ffffff; // forwarding messages in a large window size "choose recipient" text
+historyPeer1NameFg: #c01c28; // red group member name
+historyPeer1NameFgSelected: #143252; // red group member name in a selected message
+historyPeer1UserpicBg: #ff845e; // red userpic background
+historyPeer2NameFg: #1a7f37; // green group member name
+historyPeer2NameFgSelected: #143252; // green group member name in a selected message
+historyPeer2UserpicBg: #9ad164; // green userpic background
+historyPeer3NameFg: #a56600; // yellow group member name
+historyPeer3NameFgSelected: #143252; // yellow group member name in a selected message
+historyPeer3UserpicBg: #e5ca77; // yellow userpic background (actually unused)
+historyPeer4NameFg: #1c71d8; // accent group member name
+historyPeer4NameFgSelected: #143252; // accent group member name in a selected message
+historyPeer4UserpicBg: #26a269; // accent userpic background
+historyPeer5NameFg: #813d9c; // purple group member name
+historyPeer5NameFgSelected: #143252; // purple group member name in a selected message
+historyPeer5UserpicBg: #b694f9; // purple userpic background
+historyPeer6NameFg: #a51d5c; // pink group member name
+historyPeer6NameFgSelected: #143252; // pink group member name in a selected message
+historyPeer6UserpicBg: #ff8aac; // pink userpic background
+historyPeer7NameFg: #0e7c86; // sea group member name
+historyPeer7NameFgSelected: #143252; // sea group member name in a selected message
+historyPeer7UserpicBg: #40835a; // sea userpic background
+historyPeer8NameFg: #b35900; // orange group member name
+historyPeer8NameFgSelected: #143252; // orange group member name in a selected message
+historyPeer8UserpicBg: #febb5b; // orange userpic background
+historyPeerUserpicFg: #ffffff; // default userpic initials
+historyScrollBarBg: #5e5c6466; // scroll bar current rectangle, the bar itself in the chat view (adjusted)
+historyScrollBarBgOver: #5e5c6499; // scroll bar current rectangle with mouse over it in the chat view (adjusted)
+historyScrollBg: #00000014; // scroll bar background (adjusted)
+historyScrollBgOver: #00000024; // scroll bar background with mouse over the scroll bar (adjusted)
+historyPeer1UserpicBg2: #d45246; // the second red userpic background
+historyPeer2UserpicBg2: #46ba43; // the second green userpic background
+historyPeer3UserpicBg2: #e5ca77; // the second yellow userpic background (actually unused)
+historyPeer4UserpicBg2: #134482; // the second accent userpic background
+historyPeer5UserpicBg2: #6c61df; // the second purple userpic background
+historyPeer6UserpicBg2: #d95574; // the second pink userpic background
+historyPeer7UserpicBg2: #2e7e4f; // the second sea userpic background
+historyPeer8UserpicBg2: #f68136; // the second orange userpic background
+historyPeerSavedMessagesBg2: #134482; // the second saved messages userpic background
+msgInBg: #ffffff; // inbox message background
+msgInBgSelected: #99c1f1; // inbox selected message background (and background of selected text in those messages)
+msgOutBg: #dceaff; // outbox message background
+msgOutBgSelected: #99c1f1; // outbox selected message background (and background of selected text in those messages)
+msgSelectOverlay: #3584e44c; // overlay which is filling the media parts of selected messages (like in selected photo message)
+msgStickerOverlay: #3584e47f; // overlay which is filling the selected sticker message
+msgInServiceFg: #1c71d8; // inbox message information text (like information about a forwarded message original sender)
+msgInServiceFgSelected: #143252; // inbox selected message information text (like information about a forwarded message original sender)
+msgOutServiceFg: #006d35; // outbox message information text (like information about a forwarded message original sender)
+msgOutServiceFgSelected: #143252; // outbox message information text (like information about a forwarded message original sender)
+msgInShadow: #72a28600; // inbox message shadow (below the bubble)
+msgInShadowSelected: #4ebb7b00; // inbox selected message shadow (below the bubble)
+msgOutShadow: #00000000; // outbox message shadow (below the bubble)
+msgOutShadowSelected: #30a66300; // outbox selected message shadow (below the bubble)
+msgInDateFg: #5e5c64; // inbox message time text
+msgInDateFgSelected: #143252; // inbox selected message time text
+msgOutDateFg: #1a5fb4; // outbox message time text
+msgOutDateFgSelected: #143252; // outbox selected message time text
+msgServiceFg: #5e5c64; // service message text (like date dividers or service message about the group title being changed)
+msgServiceBg: #ebebeddd; // service message background (like in a service message about group title being changed) (adjusted)
+msgServiceBgSelected: #99c1f1; // service message selected text background (like in a service message about group title being changed) (adjusted)
+msgInReplyBarColor: #1c71d8; // inbox message reply outline
+msgInReplyBarSelColor: #143252; // inbox selected message reply outline
+msgOutReplyBarColor: #006d35; // outbox message reply outline
+msgOutReplyBarSelColor: #006d35; // outbox selected message reply outline
+msgImgReplyBarColor: #ffffff; // sticker message reply outline
+msgInMonoFg: #1c71d8; // inbox message monospace text (like a message sent with `test` text)
+msgOutMonoFg: #1a5fb4; // outbox message monospace text
+msgInMonoFgSelected: #143252; // inbox message monospace text in a selected text or message
+msgOutMonoFgSelected: #143252; // outbox message monospace text in a selected text or message
+msgDateImgFg: #ffffff; // media message time text (like time text in a sent photo)
+msgDateImgBg: #00000054; // media message time bubble background (like time bubble in a sent photo) or file with thumbnail download icon circle background
+msgDateImgBgOver: #00000074; // media message download icon circle background with mouse over (like file with thumbnail download icon)
+msgDateImgBgSelected: #1a5fb487; // selected media message time bubble background
+msgFileThumbLinkInFg: #1c71d8; // inbox media file message with thumbnail download / open with button text
+msgFileThumbLinkInFgSelected: #143252; // inbox selected media file message with thumbnail download / open with button text
+msgFileThumbLinkOutFg: #1c71d8; // outbox media file message with thumbnail download / open with button text
+msgFileThumbLinkOutFgSelected: #143252; // outbox selected media file message with thumbnail download / open with button text
+msgFileInBg: #3584e4; // inbox audio file download circle background
+msgFileInBgOver: #1c71d8; // inbox audio file download circle background with mouse over
+msgFileInBgSelected: #1c71d8; // inbox selected audio file download circle background
+msgFileOutBg: #ffffff; // outbox audio file download circle background
+msgFileOutBgOver: #ffffff; // outbox audio file download circle background with mouse over
+msgFileOutBgSelected: #ffffff; // outbox selected audio file download circle background
+msgFile1Bg: #26a269; // accent shared links / files without image square thumbnail
+msgFile1BgDark: #1c7a4e; // accent shared files without image download circle background
+msgFile1BgOver: #134482; // accent shared files without image download circle background with mouse over
+msgFile1BgSelected: #ffffff; // accent shared files without image download circle background if file is selected
+msgFile2Bg: #3ea34a; // green shared links / shared files without image square thumbnail
+msgFile2BgDark: #298835; // green shared files without image download circle background
+msgFile2BgOver: #1b7725; // green shared files without image download circle background with mouse over
+msgFile2BgSelected: #1b7725; // green shared files without image download circle background if file is selected
+msgFile3Bg: #d6454c; // red shared links / shared files without image square thumbnail
+msgFile3BgDark: #bf333a; // red shared files without image download circle background
+msgFile3BgOver: #b2282f; // red shared files without image download circle background with mouse over
+msgFile3BgSelected: #b2282f; // red shared files without image download circle background if file is selected
+msgFile4Bg: #d99546; // yellow shared links / shared files without image square thumbnail
+msgFile4BgDark: #c17d39; // yellow shared files without image download circle background
+msgFile4BgOver: #ac6b29; // yellow shared files without image download circle background with mouse over
+msgFile4BgSelected: #ac6b29; // yellow shared files without image download circle background if file is selected
+historyFileInIconFg: #ffffff; // inbox file without thumbnail (like audio file) download arrow icon
+historyFileInIconFgSelected: #ffffff; // inbox selected file without thumbnail (like audio file) download arrow icon
+historyFileInRadialFg: #ffffff; // inbox file without thumbnail (like audio file) radial download animation line
+historyFileInRadialFgSelected: #ffffff; // inbox selected file without thumbnail (like audio file) radial download animation line
+historyFileOutIconFg: #1c71d8; // outbox file without thumbnail (like audio file) download arrow icon
+historyFileOutIconFgSelected: #1c71d8; // outbox selected file without thumbnail (like audio file) download arrow icon
+historyFileOutRadialFg: #1c71d8; // outbox file without thumbnail (like audio file) radial download animation line
+historyFileOutRadialFgSelected: #1c71d8; // outbox selected file without thumbnail (like audio file) radial download animation line
+historyFileThumbIconFg: #2e2e32; // file with thumbnail (or photo / video) download arrow icon
+historyFileThumbIconFgSelected: #1c71d8; // selected file with thumbnail (or photo / video) download arrow icon
+historyFileThumbRadialFg: #2e2e32; // file with thumbnail (or photo / video) radial download animation line
+historyFileThumbRadialFgSelected: #1c71d8; // selected file with thumbnail (or photo / video) radial download animation line
+historyVideoMessageProgressFg: #2e2e32; // radial playback progress in round video messages
+msgWaveformInActive: #1c71d8; // inbox voice message active waveform lines (like played part of currently playing voice message)
+msgWaveformInActiveSelected: #143252; // inbox selected voice message active waveform lines (like played part of currently playing voice message)
+msgWaveformInInactive: #c0bfbc; // inbox voice message inactive waveform lines (like upcoming part of currently playing voice message)
+msgWaveformInInactiveSelected: #5e5c64; // inbox selected voice message inactive waveform lines (like upcoming part of currently playing voice message)
+msgWaveformOutActive: #1a5fb4; // outbox voice message active waveform lines (like played part of currently playing voice message)
+msgWaveformOutActiveSelected: #143252; // outbox selected voice message active waveform lines (like played part of currently playing voice message)
+msgWaveformOutInactive: #1a5fb42d; // outbox voice message inactive waveform lines (like upcoming part of currently playing voice message)
+msgWaveformOutInactiveSelected: #1432522d; // outbox selected voice message inactive waveform lines (like upcoming part of currently playing voice message)
+msgBotKbOverBgAdd: #0000000f; // this is painted over a bot inline keyboard button (which has msgServiceBg background) when mouse is over that button
+msgBotKbIconFg: #ffffff; // bot inline keyboard button icon in the top-right corner (like in @vote bot when a poll is ready to be shared)
+msgBotKbRippleBg: #0000000a; // bot inline keyboard button ripple effect
+mediaInFg: #5e5c64; // inbox media message status text (like in file that is being downloaded)
+mediaInFgSelected: msgInDateFgSelected; // inbox selected media message status text (like in file that is being downloaded)
+mediaOutFg: msgOutDateFg; // outbox media message status text (like in file that is being downloaded)
+mediaOutFgSelected: msgOutDateFgSelected; // outbox selected media message status text (like in file that is being downloaded)
+youtubePlayIconBg: #e83131c8; // youtube play icon background (when a link to a youtube video with a webpage preview is sent)
+youtubePlayIconFg: #ffffff; // youtube play icon arrow (when a link to a youtube video with a webpage preview is sent)
+videoPlayIconBg: #0000007f; // other video play icon background (like when a link to a vimeo video with a webpage preview is sent)
+videoPlayIconFg: #ffffff; // other video play icon arrow (like when a link to a vimeo video with a webpage preview is sent)
+toastBg: #000000b2; // toast notification background (like when you click on your t.me link when editing your username)
+toastFg: #ffffff; // toast notification text (like when you click on your t.me link when editing your username)
+reportSpamBg: #ebebed; // report spam panel background (like a non contact user writes your for the first time)
+reportSpamFg: #333334; // report spam panel text (when you send a report from that panel)
+historyToDownBg: #ffffff; // arrow button background (to scroll to the end of the viewed chat)
+historyToDownBgOver: #ebebed; // arrow button background with mouse over
+historyToDownBgRipple: #deddda; // arrow button ripple effect
+historyToDownFg: #333334; // arrow button icon
+historyToDownFgOver: #241f31; // arrow button icon with mouse over
+historyToDownShadow: #00000040; // arrow button shadow
+historyComposeAreaBg: #ffffff; // history compose area background (message write area / reply information / forwarding information)
+historyComposeAreaFg: #333334; // history compose area text
+historyComposeAreaFgService: #5e5c64; // history compose area text when replying to a media message
+historyComposeIconFg: #5e5c64; // history compose area icon (like emoji, attach, bot command..)
+historyComposeIconFgOver: #241f31; // history compose area icon with mouse over
+historySendIconFg: #1c71d8; // send message icon
+historySendIconFgOver: #1a5fb4; // send message icon with mouse over
+historyPinnedBg: #fafafb; // pinned message area background
+historyReplyBg: #ffffff; // reply / forward / edit message area background
+historyReplyIconFg: #1c71d8; // reply / forward / edit message left icon
+historyReplyCancelFg: #5e5c64; // reply / forward / edit message cancel button
+historyReplyCancelFgOver: #241f31; // reply / forward / edit message cancel button with mouse over
+historyComposeButtonBg: #fafafb; // unblock / join channel / mute channel button background
+historyComposeButtonBgOver: #ebebed; // unblock / join channel / mute channel button background with mouse over
+historyComposeButtonBgRipple: #deddda; // unblock / join channel / mute channel button ripple effect
+overviewCheckBg: #00000040; // shared files / links checkbox background for not selected rows when some rows are selected
+overviewCheckFg: #ffffff; // shared files / links checkbox icon for not selected rows when some rows are selected
+overviewCheckFgActive: #ffffff; // shared files / links checkbox icon for selected rows
+overviewPhotoSelectOverlay: #3584e433; // shared photos / videos / links fill for selected rows
+profileStatusFgOver: #241f31; // group members list in group profile user last seen text with mouse over
+profileVerifiedCheckBg: #3584e4; // profile verified check icon background
+profileVerifiedCheckFg: #ffffff; // profile verified check icon tick
+profileAdminStartFg: #1c71d8; // group members list admin star icon
+notificationsBoxMonitorFg: #333334; // custom notifications settings box monitor color
+notificationsBoxScreenBg: #dceaff; // #6389a8; // custom notifications settings box monitor screen background
+notificationSampleUserpicFg: #1c71d8; // custom notifications settings box small sample userpic placeholder
+notificationSampleCloseFg: #d7d7d7; // custom notifications settings box small sample close button placeholder
+notificationSampleTextFg: #d7d7d7; // custom notifications settings box small sample text placeholder
+notificationSampleNameFg: #939393; // custom notifications settings box small sample name placeholder
+changePhoneSimcardFrom: #5e5c64; // change phone number box left simcard icon
+changePhoneSimcardTo: #333334; // change phone number box right simcard and plane icons
+mainMenuBg: #ffffff; // main menu background
+mainMenuCoverBg: #dceaff; // main menu top cover background
+mainMenuCoverFg: #1a5fb4; // main menu top cover text
+mainMenuCloudFg: #1a5fb4;
+mainMenuCloudBg: #99c1f1;
+mediaPlayerBg: #ffffff; // audio file player background
+mediaPlayerActiveFg: #1c71d8; // audio file player playback progress already played part
+mediaPlayerInactiveFg: #deddda; // audio file player playback progress upcoming (not played yet) part with mouse over
+mediaPlayerDisabledFg: #5e5c64; // audio file player loading progress (when you're playing an audio file and switch to the previous one which is not loaded yet)
+mediaviewFileBg: windowBg; // file rectangle background (when you view a png file in Media Viewer and go to a previous, not loaded yet, file)
+mediaviewFileNameFg: windowFg; // file name in file rectangle
+mediaviewFileSizeFg: windowSubTextFg; // file size text in file rectangle
+mediaviewFileRedCornerFg: #c01c28; // red file thumbnail placeholder corner in file rectangle (for a file without thumbnail, like .pdf)
+mediaviewFileYellowCornerFg: #cd9309; // yellow file thumbnail placeholder corner in file rectangle (for a file without thumbnail, like .zip)
+mediaviewFileGreenCornerFg: #26a269; // green file thumbnail placeholder corner in file rectangle (for a file without thumbnail, like .exe)
+mediaviewFileBlueCornerFg: #26a269; // accent file thumbnail placeholder corner in file rectangle (for a file without thumbnail, like .dmg)
+mediaviewFileExtFg: #333334; // file extension text in file thumbnail placeholder in file rectangle
+mediaviewMenuBg: #36363a; // context menu in Media Viewer background
+mediaviewMenuBgOver: #4b4b50; // context menu item background with mouse over
+mediaviewMenuBgRipple: #676767; // context menu item ripple effect
+mediaviewMenuFg: #ffffff; // context menu item text
+mediaviewBg: #1d1d20eb; // Media Viewer background
+mediaviewVideoBg: imageBg; // Media Viewer background when viewing a video in full screen
+mediaviewControlBg: #0000003c; // controls background (like next photo / previous photo)
+mediaviewControlFg: #ffffff; // controls icon (like next photo / previous photo)
+mediaviewCaptionBg: #11111180; // caption text background (when viewing photo with caption)
+mediaviewCaptionFg: #ffffff; // caption text
+mediaviewTextLinkFg: #62a0ea; // caption text link
+mediaviewSaveMsgBg: #000000b2; // save to file toast message background in Media Viewer
+mediaviewSaveMsgFg: #ffffff; // save to file toast message text
+mediaviewPlaybackActive: #c7c7c7; // video playback progress already played part
+mediaviewPlaybackInactive: #252525; // video playback progress upcoming (not played yet) part
+mediaviewPlaybackActiveOver: #ffffff; // video playback progress already played part with mouse over
+mediaviewPlaybackInactiveOver: #474747; // video playback progress upcoming (not played yet) part with mouse over
+mediaviewPlaybackProgressFg: #ffffffc7; // video playback progress text
+mediaviewPlaybackIconFg: mediaviewPlaybackActive; // video playback controls icon
+mediaviewPlaybackIconFgOver: mediaviewPlaybackActiveOver; // video playback controls icon with mouse over
+mediaviewTransparentBg: #ffffff; // transparent filling part (when viewing a transparent .png file in Media Viewer)
+mediaviewTransparentFg: #cccccc; // another transparent filling part
+notificationBg: #ffffff; // custom notification window background
+callBg: #161c28f5; // phone call popup background
+callNameFg: #ffffff; // phone call popup name text
+callFingerprintBg: #00000066; // phone call popup emoji fingerprint background
+callStatusFg: #aaabac; // phone call popup status text
+callIconFg: #ffffff; // phone call popup answer, hangup and mute mic icon
+callAnswerBg: #3584e4; // phone call popup answer button background
+callAnswerRipple: #1c71d8; // phone call popup answer button ripple effect
+callAnswerBgOuter: #3584e426; // phone call popup answer button outer ripple effect
+callHangupBg: #c01c28; // phone call popup hangup button background
+callHangupRipple: #e01b24; // phone call popup hangup button ripple effect
+callCancelBg: #ffffff; // phone call popup line busy cancel button background
+callCancelFg: #54709b; // phone call popup line busy cancel button icon
+callCancelRipple: #2f4c7d; // phone call popup line busy cancel button ripple effect
+callMuteRipple: #ffffff12; // phone call popup mute mic ripple effect
+callBarBg: #3584e4; // active phone call bar background
+callBarMuteRipple: #5e5c64; // active phone call bar mute and hangup button ripple effect
+callBarBgMuted: #5e5c64; // phone call bar with muted mic background
+callBarUnmuteRipple: #5e5c64; // phone call bar with muted mic mute and hangup button ripple effect
+callBarFg: dialogsNameFgActive; // phone call bar text and icons
+importantTooltipBg: #000000b2;
+importantTooltipFg: #ffffff;
+importantTooltipFgLink: #1c71d8;
+filterInputActiveBg: #ffffff; // default rounded input field active background (like in chats list search field when field is focused)
+botKbBg: #fafafb; // bot keyboard button background
+botKbDownBg: #ebebed; // bot keyboard button ripple effect
+emojiIconFg: #5e5c64; // emoji category icon
+emojiIconFgActive: #1c71d8; // active emoji category icon
+overviewCheckBorder: #c0bfbc; // shared media round checkbox border
+sideBarBg: #f2f2f4; // filters side bar background
+sideBarBgActive: #dceaff; // filters side bar active background
+sideBarBgRipple: #99c1f1; // filters side bar ripple effect
+sideBarTextFg: #5e5c64; // filters side bar text
+sideBarTextFgActive: #1a5fb4; // filters side bar active item text
+sideBarIconFg: #5e5c64; // filters side bar icon
+sideBarIconFgActive: #1c71d8; // filters side bar active item icon
+sideBarBadgeBg: #3584e4; // filters side bar badge background
+sideBarBadgeBgMuted: #9a9996; // filters side bar unimportant badge background
+statisticsChartInactive: #5e5c6480; // inactive area in footer of statistic charts
+statisticsChartActive: #1c71d8d8; // sides in footer of statistic charts
+boxDividerBg: #fafafb; // gray divider in boxes and layers -> same as menu background
+boxDividerFg: #00000000; // gray divider shadow in boxes and layers -> invisible

@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Adwaita Light",
+  "description": "Adwaita light chrome palette for Brave (adw-gtk3 surfaces, #3584e4 accent).",
+  "version": "1.0",
+  "theme": {
+    "colors": {
+      "frame": [250, 250, 251],
+      "frame_inactive": [250, 250, 251],
+      "frame_incognito": [242, 242, 244],
+      "frame_incognito_inactive": [250, 250, 251],
+      "toolbar": [255, 255, 255],
+      "tab_text": [51, 51, 52],
+      "tab_background_text": [94, 92, 100],
+      "tab_background_text_inactive": [94, 92, 100],
+      "bookmark_text": [36, 31, 49],
+      "toolbar_button_icon": [36, 31, 49],
+      "button_background": [222, 221, 218],
+      "omnibox_background": [255, 255, 255],
+      "omnibox_text": [51, 51, 52],
+      "ntp_background": [250, 250, 251],
+      "ntp_text": [51, 51, 52],
+      "ntp_link": [28, 113, 216],
+      "ntp_header": [255, 255, 255]
+    },
+    "properties": {
+      "ntp_background_alignment": "bottom",
+      "ntp_background_repeat": "no-repeat"
+    }
+  }
+}

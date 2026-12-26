@@ -1,0 +1,228 @@
+/*
+ * Adwaita theme for Discord Web (PWA) - adwaita-vibe-themes palette
+ * (adw-gtk3-dark / libadwaita 1.8+; blue #3584e4 accent).
+ *
+ * Discord sets ~648 semantic tokens on .theme-* of the <html> element:
+ *   Ash      -> html.theme-dark
+ *   Dark     -> html.theme-dark theme-darker
+ *   Midnight -> html.theme-dark theme-midnight
+ *   Light    -> html.theme-light
+ * content_scripts.css at document_start is injected before Discord's own
+ * stylesheets, hence html.theme-* selectors and !important throughout.
+ */
+
+html.theme-light,
+:root {
+  --adw-view-bg: #ffffff;
+  --adw-header-bg: #ffffff;
+  --adw-sidebar-bg: #ebebed;
+  --adw-sidebar-backdrop: #f2f2f4;
+  --adw-dialog-bg: #fafafb;
+  --adw-card-bg: #ffffff;
+  --adw-raised-bg: #deddda;
+  --adw-hover-bg: #ebebed;
+  --adw-fg: #333334;
+  --adw-fg-muted: #5e5c64;
+  --adw-fg-hover: #241f31;
+  --adw-border: #deddda;
+  --adw-outline: #c0bfbc;
+  --adw-accent: #3584e4;
+  --adw-on-accent: #ffffff;
+  --adw-accent-hover: #1c71d8;
+  --adw-accent-text: #1c71d8;
+  --adw-accent-container: #dceaff;
+  --adw-error-bg: #e01b24;
+  --adw-warning-bg: #e5a50a;
+  --adw-success-bg: #2ec27e;
+  --adw-font: "Adwaita Sans", "Cantarell", "Ubuntu", "Noto Sans", sans-serif;
+  color-scheme: light !important;
+}
+
+html.theme-dark,
+html.theme-darker,
+html.theme-midnight {
+  --adw-view-bg: #1d1d20;
+  --adw-header-bg: #2e2e32;
+  --adw-sidebar-bg: #2e2e32;
+  --adw-sidebar-backdrop: #28282c;
+  --adw-dialog-bg: #36363a;
+  --adw-card-bg: #2e2e32;
+  --adw-raised-bg: #39393d;
+  --adw-hover-bg: #36363a;
+  --adw-fg: #ffffff;
+  --adw-fg-muted: #9a9996;
+  --adw-fg-hover: #deddda;
+  --adw-border: #39393d;
+  --adw-outline: #454545;
+  --adw-accent: #3584e4;
+  --adw-on-accent: #ffffff;
+  --adw-accent-hover: #62a0ea;
+  --adw-accent-text: #62a0ea;
+  --adw-accent-container: #1a5fb4;
+  --adw-error-bg: #c01c28;
+  --adw-warning-bg: #cd9309;
+  --adw-success-bg: #26a269;
+  --adw-font: "Adwaita Sans", "Cantarell", "Ubuntu", "Noto Sans", sans-serif;
+  color-scheme: dark !important;
+}
+
+html.theme-light,
+html.theme-dark,
+html.theme-darker,
+html.theme-midnight {
+  /* Surfaces: frame -> sidebar -> chat -> dialogs */
+  --app-frame-background: var(--adw-header-bg) !important;
+  --app-frame-border: var(--adw-border) !important;
+  --background-base-lowest: var(--adw-header-bg) !important;
+  --background-base-lower: var(--adw-sidebar-backdrop) !important;
+  --background-base-low: var(--adw-sidebar-bg) !important;
+  --channel-background-default: var(--adw-sidebar-backdrop) !important;
+  --chat-background-default: var(--adw-view-bg) !important;
+  --background-surface-high: var(--adw-card-bg) !important;
+  --background-surface-higher: var(--adw-dialog-bg) !important;
+  --background-surface-highest: var(--adw-dialog-bg) !important;
+  --bg-surface-raised: var(--adw-raised-bg) !important;
+  --card-background-default: var(--adw-card-bg) !important;
+  --card-border-default: var(--adw-border) !important;
+  --channeltextarea-background: var(--adw-sidebar-backdrop) !important;
+
+  /* Hover, selection, borders (no near-black frame border) */
+  --background-mod-muted: var(--adw-hover-bg) !important;
+  --background-mod-subtle: var(--adw-hover-bg) !important;
+  --background-mod-normal: var(--adw-raised-bg) !important;
+  --background-mod-strong: var(--adw-outline) !important;
+  --interactive-background-default: transparent !important;
+  --interactive-background-hover: var(--adw-hover-bg) !important;
+  --interactive-background-selected: var(--adw-raised-bg) !important;
+  --interactive-background-active: var(--adw-outline) !important;
+  --border-muted: var(--adw-border) !important;
+  --border-subtle: var(--adw-border) !important;
+  --border-normal: var(--adw-outline) !important;
+  --border-strong: var(--adw-outline) !important;
+  --border-focus: var(--adw-accent) !important;
+
+  /* Text */
+  --text-default: var(--adw-fg) !important;
+  --text-strong: var(--adw-fg) !important;
+  --text-muted: var(--adw-fg-muted) !important;
+  --text-subtle: var(--adw-fg-muted) !important;
+  --chat-text-muted: var(--adw-fg-muted) !important;
+  --channels-default: var(--adw-fg-muted) !important;
+  --channel-icon: var(--adw-fg-muted) !important;
+  --interactive-text-default: var(--adw-fg-muted) !important;
+  --interactive-text-hover: var(--adw-fg-hover) !important;
+  --interactive-text-active: var(--adw-fg) !important;
+
+  /* Adwaita accent instead of blurple */
+  --brand-500: var(--adw-accent) !important;
+  --brand-560: var(--adw-accent-hover) !important;
+  --blurple-50: var(--adw-accent) !important;
+  --blurple-60: var(--adw-accent-hover) !important;
+  --blurple-65: var(--adw-accent-hover) !important;
+  --primary-430: var(--adw-accent) !important;
+  --primary-530: var(--adw-accent) !important;
+  --background-brand: var(--adw-accent) !important;
+  --background-accent: var(--adw-accent) !important;
+  --text-brand: var(--adw-accent-text) !important;
+  --text-link: var(--adw-accent-text) !important;
+  --control-brand-foreground: var(--adw-accent-text) !important;
+  --control-brand-foreground-new: var(--adw-accent-text) !important;
+  --control-primary-background-default: var(--adw-accent) !important;
+  --control-primary-background-hover: var(--adw-accent-hover) !important;
+  --control-primary-background-active: var(--adw-accent-hover) !important;
+  --control-primary-border-default: var(--adw-accent) !important;
+  --control-primary-border-hover: var(--adw-accent-hover) !important;
+  --control-primary-text-default: var(--adw-on-accent) !important;
+  --control-primary-text-hover: var(--adw-on-accent) !important;
+  --control-primary-text-active: var(--adw-on-accent) !important;
+  --button-outline-brand-background-hover: var(--adw-accent-container) !important;
+  --button-outline-brand-border-active: var(--adw-accent-hover) !important;
+  --interactive-accent-background-default: var(--adw-hover-bg) !important;
+  --interactive-accent-background-hover: var(--adw-accent) !important;
+  --interactive-accent-background-selected: var(--adw-accent) !important;
+  --interactive-accent-background-active: var(--adw-accent-hover) !important;
+
+  /* Inputs */
+  --input-background-default: var(--adw-sidebar-backdrop) !important;
+  --input-border-default: var(--adw-border) !important;
+  --input-border-hover: var(--adw-outline) !important;
+  --input-border-active: var(--adw-accent) !important;
+  --input-text-default: var(--adw-fg) !important;
+  --input-placeholder-text-default: var(--adw-fg-muted) !important;
+  --input-icon-default: var(--adw-fg-muted) !important;
+
+  /* Status and scrollbars */
+  --status-online: var(--adw-success-bg) !important;
+  --status-positive: var(--adw-success-bg) !important;
+  --status-speaking: var(--adw-success-bg) !important;
+  --status-warning: var(--adw-warning-bg) !important;
+  --status-danger: var(--adw-error-bg) !important;
+  --scrollbar-thin-thumb: var(--adw-outline) !important;
+  --scrollbar-thin-track: transparent !important;
+  --scrollbar-auto-thumb: var(--adw-outline) !important;
+  --scrollbar-auto-track: transparent !important;
+
+  /* Backwards compatibility with older Discord builds */
+  --background-base: var(--adw-view-bg) !important;
+  --background-primary: var(--adw-view-bg) !important;
+  --background-secondary: var(--adw-sidebar-bg) !important;
+  --background-secondary-alt: var(--adw-sidebar-backdrop) !important;
+  --background-tertiary: var(--adw-header-bg) !important;
+  --background-floating: var(--adw-dialog-bg) !important;
+  --background-modifier-hover: var(--adw-hover-bg) !important;
+  --background-modifier-selected: var(--adw-raised-bg) !important;
+  --text-normal: var(--adw-fg) !important;
+  --header-primary: var(--adw-fg) !important;
+  --header-secondary: var(--adw-fg-muted) !important;
+  --interactive-normal: var(--adw-fg-muted) !important;
+  --interactive-hover: var(--adw-fg-hover) !important;
+  --interactive-active: var(--adw-fg) !important;
+  --brand-experiment: var(--adw-accent) !important;
+
+  /* Base typography */
+  font-family: var(--adw-font) !important;
+}
+
+body,
+[class*="appMount_"] {
+  background-color: var(--adw-header-bg) !important;
+  font-family: var(--adw-font) !important;
+  color: var(--adw-fg) !important;
+}
+
+::selection {
+  background-color: var(--adw-accent) !important;
+  color: var(--adw-on-accent) !important;
+}
+
+/* Fix the thin dark seam between .bar_3zSH5d > .title_3zSH5d and the page:
+   .bar_3zSH5d is transparent and shows body, while .sidebarList_pog62O draws
+   border-top: 1px solid var(--app-frame-border). Align these colors. */
+div[class*="bar_"][class*="theme-dark"],
+div[class*="bar_"][class*="theme-light"] {
+  background-color: var(--adw-header-bg) !important;
+  box-shadow: none !important;
+}
+
+div[class*="sidebarList_"] {
+  border-top-color: var(--adw-border) !important;
+  border-inline-start-color: var(--adw-border) !important;
+}
+
+::-webkit-scrollbar {
+  width: 8px !important;
+  height: 8px !important;
+  background: transparent !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--adw-outline) !important;
+  border: 2px solid transparent !important;
+  background-clip: content-box !important;
+  border-radius: 9999px !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--adw-fg-muted) !important;
+  background-clip: content-box !important;
+}

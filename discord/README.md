@@ -1,0 +1,81 @@
+# Adwaita theme for Discord (Web / PWA)
+
+[← Back to the collection](../README.md)
+
+A Manifest V3 unpacked extension that injects CSS into the Discord web app,
+typically launched as a PWA with `chromium --app=https://discord.com/app`.
+Surfaces follow the shared `adw-gtk3-dark` / libadwaita 1.8+ palette, with the
+same blue accent as the other themes in this collection.
+
+## Files
+
+| Folder | Accent |
+| --- | --- |
+| `adwaita-dark/` | Blue `#3584e4` (text `#62a0ea` dark / `#1c71d8` light) |
+
+The folder is a self-contained unpacked extension (`manifest.json` + `adwaita.css`)
+with both dark and light palettes.
+
+## Install
+
+1. `chrome://extensions` in the **same Chromium profile** used by the Discord
+   PWA (`--app=` without `--user-data-dir` shares the default profile).
+2. Enable **Developer mode**.
+3. **Load unpacked** → select `discord/adwaita-dark`.
+4. Reload the Discord PWA window. Developer mode must stay enabled or Chromium
+   will disable unpacked extensions.
+
+Alternatively, pass the folder directly at launch:
+
+```sh
+chromium --app=https://discord.com/app \
+  --load-extension=/path/to/adwaita-vibe-themes/discord/adwaita-dark
+```
+
+Caveat: recent Chromium versions ignore `--load-extension` when Enhanced Safe
+Browsing is enabled; use **Load unpacked** in that case. If you use a separate
+`--user-data-dir`, install the extension into that profile (check
+`chromium --app=chrome://version` for the active profile path).
+
+### Quick check
+
+In Discord DevTools (`Ctrl+Shift+I`) console:
+
+```js
+getComputedStyle(document.documentElement).getPropertyValue('--chat-background-default').trim()
+```
+
+Expected: `#1d1d20` for dark mode, `#ffffff` for light mode.
+
+## What it styles
+
+Discord (2025/2026 builds) defines ~648 semantic CSS tokens on `.theme-*`
+of `<html>` instead of the old `--background-primary` / `--text-normal` set.
+The stylesheet overrides those tokens: frame, channel sidebar, chat view,
+popovers, inputs, buttons, hover/selected states, borders, text, status colors
+and scrollbars, plus `Adwaita Sans` typography.
+
+| Discord appearance | Classes on `<html>` |
+| --- | --- |
+| Ash | `theme-dark` |
+| Dark | `theme-dark theme-darker` |
+| Midnight | `theme-dark theme-midnight` |
+| Light | `theme-light` |
+
+All four are covered; switching Discord to Ash is not required. Dark surfaces use
+`#2e2e32` frame/header/sidebar, `#1d1d20` chat view, `#28282c` sidebar backdrop
+and `#36363a` dialogs; light uses `#ffffff` frame/header/view, `#ebebed` sidebar
+and `#f2f2f4` sidebar backdrop.
+`html.theme-*` selectors and `!important` are needed because
+`content_scripts.css` with `run_at: document_start` is injected before
+Discord's stylesheets.
+
+## Caveats
+
+- The native window frame, titlebar and rounded corners are drawn by
+  Chromium / the window manager, not by the page; CSS cannot restyle them.
+- A few rules target hashed classes (`bar_3zSH5d`, `sidebarList_pog62O`) to
+  remove the dark seam under the titlebar; those hashes may change on Discord
+  updates, while the token-based palette remains stable.
+- Content scripts run in an isolated world: this is a pure CSS theme, not a
+  client mod (no access to Discord's internal JS modules).
