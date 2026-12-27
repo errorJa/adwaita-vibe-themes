@@ -10,13 +10,13 @@ blue accent (`#3584e4`).
 
 | File | Accent |
 | --- | --- |
-| `adwaita-dark.css` | Blue `#3584e4` (text `#62a0ea` dark / `#1c71d8` light) |
+| `adwaita.css` | Blue `#3584e4` (text `#62a0ea` dark / `#1c71d8` light) |
 
 ## Install
 
 1. In Clash Verge Rev, open the custom CSS / custom theme editor
    (Settings → Appearance / Theme; the app injects the CSS into its WebView).
-2. Copy the contents of `adwaita-dark.css` into the editor and save.
+2. Copy the contents of `adwaita.css` into the editor and save.
 3. Reload the app (or restart it) if the style does not apply immediately.
 
 ## What it styles

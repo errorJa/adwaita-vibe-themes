@@ -14,7 +14,7 @@ default Adwaita blue accent:
 | --- | --- | --- | --- |
 | Chromium / Brave | [`chromium/`](chromium/README.md) | Chrome/Chromium theme extension (`manifest.json`) | `adwaita-dark`, `adwaita-light` |
 | Discord (Web/PWA) | [`discord/`](discord/README.md) | MV3 unpacked CSS-injection extension | `adwaita-dark` (dark and light palettes) |
-| Clash Verge Rev | [`clash-verge-rev/`](clash-verge-rev/README.md) | CSS injection | `adwaita-dark.css` (dark and light palettes) |
+| Clash Verge Rev | [`clash-verge-rev/`](clash-verge-rev/README.md) | CSS injection | `adwaita.css` (dark and light palettes) |
 | Luciole | [`luciole/`](luciole/README.md) | TOML color palette (`colors.toml`) | `adwaita.toml` |
 | Telegram Desktop | [`telegram/`](telegram/README.md) | `.tdesktop-theme` palette | `adwaita-dark`, `adwaita-light` |
 | Zed | [`zed/`](zed/README.md) | Zed theme JSON (`v0.2.0`) | `adwaita`, plus the `-jbs` syntax variant |
