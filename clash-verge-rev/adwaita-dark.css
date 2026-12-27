@@ -108,6 +108,18 @@ body { font-family: var(--adw-font) !important; color: var(--adw-fg) !important;
 .the-menu .MuiListItemButton-root .MuiListItemText-primary { color: var(--adw-fg) !important; font-weight: 600 !important; }
 .the-menu .MuiListItemButton-root .MuiListItemIcon-root { color: var(--adw-fg-muted) !important; }
 .the-menu .MuiListItemButton-root:hover .MuiListItemIcon-root { color: var(--adw-fg) !important; }
+/* LayoutItem pulls labels left with a hard-coded -35px margin from MUI's 56px
+   ListItemIcon min-width, which leaves no gap next to wide icons. Replace it
+   with an explicit icon gap while expanded (colorful grid and collapsed icons
+   use their own layout). */
+.layout:not(.layout--nav-collapsed) .the-menu .MuiListItemButton-root:has(.MuiListItemIcon-root .MuiSvgIcon-root) .MuiListItemIcon-root {
+  min-width: auto !important;
+  margin-left: 0 !important;
+  margin-right: 8px !important;
+}
+.layout:not(.layout--nav-collapsed) .the-menu .MuiListItemButton-root:has(.MuiListItemIcon-root .MuiSvgIcon-root) .MuiListItemText-root {
+  margin-left: 0 !important;
+}
 .the-menu .MuiListItemButton-root.Mui-selected,
 .the-menu .MuiListItemButton-root.Mui-selected:hover {
   background-color: var(--adw-accent) !important;
