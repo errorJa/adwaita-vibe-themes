@@ -2,34 +2,34 @@
 [colors]
 primary = "#3584e4"               # Blue 3 — accent_bg_color
 on_primary = "#ffffff"            # accent_fg_color
-primary_container = "#1a5fb4"     # Blue 5 — акцентный контейнер
+primary_container = "#1a5fb4"     # Blue 5 — accent container
 on_primary_container = "#ffffff"
 
-secondary = "#99c1f1"             # Blue 1 — accent_color (ссылки)
+secondary = "#99c1f1"             # Blue 1 — accent_color (links)
 on_secondary = "#1e1e1e"
 secondary_container = "#36363a"   # dialog_bg_color / popover_bg_color
 on_secondary_container = "#ffffff"
 
 tertiary = "#62a0ea"              # Blue 2
 on_tertiary = "#1e1e1e"
-tertiary_container = "#263c59"    # ~25% accent_bg_color поверх view_bg_color (выделение)
+tertiary_container = "#263c59"    # ~25% accent_bg_color over view_bg_color (selection)
 on_tertiary_container = "#ffffff"
 
-error = "#ff7b63"                 # error_color (отдельный красный в тёмной теме)
+error = "#ff7b63"                 # error_color (a dedicated red for the dark theme)
 on_error = "#1e1e1e"
 error_container = "#c01c28"       # Red 4 — destructive_bg_color / error_bg_color
 on_error_container = "#ffffff"
 
-surface = "#1d1d20"               # view_bg_color — фон списка файлов
-surface_container_low = "#222226" # window_bg_color — фон окна
-surface_container = "#2e2e32"     # sidebar_bg_color — боковая панель
-surface_container_high = "#36363a" # dialog_bg_color — строка пути / шапка
-surface_container_highest = "#39393d" # thumbnail_bg_color — выделение / активный элемент
+surface = "#1d1d20"               # view_bg_color — file list background
+surface_container_low = "#2e2e32" # window_bg_color — window background
+surface_container = "#2e2e32"     # sidebar_bg_color — sidebar
+surface_container_high = "#36363a" # dialog_bg_color — path bar / header
+surface_container_highest = "#39393d" # thumbnail_bg_color — selection / active item
 on_surface = "#ffffff"            # view_fg_color
-on_surface_variant = "#9a9996"    # Light 5 — вторичный текст
+on_surface_variant = "#9a9996"    # Light 5 — secondary text
 
-outline_variant = "#454545"       # borders / разделители
-hover = "#36363a"                 # наведение (white 8% поверх фона)
+outline_variant = "#454545"       # borders / dividers
+hover = "#36363a"                 # hover (8% white over the background)
 on_hover = "#ffffff"
 shadow = "#000000"
 scrim = "#000000"
@@ -57,7 +57,7 @@ error_container = "#c01c28"
 on_error_container = "#ffffff"
 
 surface = "#1d1d20"
-surface_container_low = "#222226"
+surface_container_low = "#2E2E32"
 surface_container = "#2e2e32"
 surface_container_high = "#36363a"
 surface_container_highest = "#39393d"
@@ -74,34 +74,34 @@ scrim = "#000000"
 [light]
 primary = "#3584e4"               # Blue 3 — accent_bg_color
 on_primary = "#ffffff"            # accent_fg_color
-primary_container = "#d6e7ff"     # 20% accent_bg_color поверх view_bg_color
+primary_container = "#d6e7ff"     # 20% accent_bg_color over view_bg_color
 on_primary_container = "#1a5fb4"  # Blue 5
 
-secondary = "#5e5c64"             # Dark 2 — вторичный текст
+secondary = "#5e5c64"             # Dark 2 — secondary text
 on_secondary = "#ffffff"
 secondary_container = "#ebebed"   # sidebar_bg_color
 on_secondary_container = "#333334"
 
-tertiary = "#1c71d8"              # Blue 4 — accent_color в светлой теме
+tertiary = "#1c71d8"              # Blue 4 — accent_color in the light theme
 on_tertiary = "#ffffff"
 tertiary_container = "#99c1f1"    # Blue 1
 on_tertiary_container = "#1e1e1e"
 
 error = "#e01b24"                 # Red 3 — destructive_bg_color / error_bg_color
 on_error = "#ffffff"
-error_container = "#ffdad6"       # 25% error_bg_color поверх view_bg_color
+error_container = "#ffdad6"       # 25% error_bg_color over view_bg_color
 on_error_container = "#a51d2d"    # Red 5
 
-surface = "#ffffff"               # view_bg_color — фон списка файлов
-surface_container_low = "#fafafb" # window_bg_color — фон окна
-surface_container = "#f3f3f5"     # secondary_sidebar_bg_color — боковая панель
-surface_container_high = "#ebebed" # sidebar_bg_color — строка пути / шапка
-surface_container_highest = "#deddda" # Light 3 — выделение / активный элемент
+surface = "#ffffff"               # view_bg_color — file list background
+surface_container_low = "#fafafb" # window_bg_color — window background
+surface_container = "#f3f3f5"     # secondary_sidebar_bg_color — sidebar
+surface_container_high = "#ebebed" # sidebar_bg_color — path bar / header
+surface_container_highest = "#deddda" # Light 3 — selection / active item
 on_surface = "#333334"            # rgb(0 0 6 / 80%)
 on_surface_variant = "#5e5c64"    # Dark 2
 
-outline_variant = "#c0bfbc"       # Light 4 — borders / разделители
-hover = "#ebebed"                 # rgba(0 0 6 / 7%) поверх белого
+outline_variant = "#c0bfbc"       # Light 4 — borders / dividers
+hover = "#ebebed"                 # rgba(0 0 6 / 7%) over white
 on_hover = "#333334"
 shadow = "#000000"
 scrim = "#000000"
