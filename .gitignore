@@ -7,3 +7,6 @@ Thumbs.db
 
 # VS Code extension packages
 *.vsix
+
+# Chromium theme cache
+Cached Theme.pak
