@@ -7,18 +7,24 @@
  *   Dark     -> html.theme-dark theme-darker
  *   Midnight -> html.theme-dark theme-midnight
  *   Light    -> html.theme-light
- * content_scripts.css at document_start is injected before Discord's own
- * stylesheets, hence html.theme-* selectors and !important throughout.
+ * adwaita.css is injected via content_scripts at document_start before
+ * Discord's own stylesheets, hence html.theme-* selectors and !important.
  */
 
-html.theme-light,
 :root {
+  --adw-accent: #3584e4;
+  --adw-on-accent: #ffffff;
+  --adw-font: "Adwaita Sans", "Cantarell", "Ubuntu", "Noto Sans", sans-serif;
+}
+
+:is(html.theme-light, .theme-light, :root) {
   --adw-view-bg: #ffffff;
   --adw-header-bg: #ffffff;
   --adw-sidebar-bg: #ebebed;
   --adw-sidebar-backdrop: #f2f2f4;
   --adw-dialog-bg: #fafafb;
   --adw-card-bg: #ffffff;
+  --adw-input-bg: #f2f2f4;
   --adw-raised-bg: #deddda;
   --adw-hover-bg: #ebebed;
   --adw-fg: #333334;
@@ -26,27 +32,26 @@ html.theme-light,
   --adw-fg-hover: #241f31;
   --adw-border: #deddda;
   --adw-outline: #c0bfbc;
-  --adw-accent: #3584e4;
-  --adw-on-accent: #ffffff;
   --adw-accent-hover: #1c71d8;
   --adw-accent-text: #1c71d8;
   --adw-accent-container: #dceaff;
   --adw-error-bg: #e01b24;
   --adw-warning-bg: #e5a50a;
   --adw-success-bg: #2ec27e;
-  --adw-font: "Adwaita Sans", "Cantarell", "Ubuntu", "Noto Sans", sans-serif;
   color-scheme: light !important;
 }
 
-html.theme-dark,
-html.theme-darker,
-html.theme-midnight {
-  --adw-view-bg: #1d1d20;
-  --adw-header-bg: #2e2e32;
-  --adw-sidebar-bg: #2e2e32;
-  --adw-sidebar-backdrop: #28282c;
-  --adw-dialog-bg: #36363a;
+:is(html.theme-dark, .theme-dark, .theme-darker, .theme-midnight) {
+  /* Canonical libadwaita 1.8+ dark palette, re-assigned to follow Discord
+     Dark's hierarchy (channel sidebar darker than chat): sidebar/frame use
+     view #1d1d20, chat uses sidebar backdrop #28282c, cards/dialogs #2e2e32. */
+  --adw-view-bg: #28282c;
+  --adw-header-bg: #1d1d20;
+  --adw-sidebar-bg: #1d1d20;
+  --adw-sidebar-backdrop: #1d1d20;
+  --adw-dialog-bg: #2e2e32;
   --adw-card-bg: #2e2e32;
+  --adw-input-bg: #2e2e32;
   --adw-raised-bg: #39393d;
   --adw-hover-bg: #36363a;
   --adw-fg: #ffffff;
@@ -54,28 +59,31 @@ html.theme-midnight {
   --adw-fg-hover: #deddda;
   --adw-border: #39393d;
   --adw-outline: #454545;
-  --adw-accent: #3584e4;
-  --adw-on-accent: #ffffff;
   --adw-accent-hover: #62a0ea;
   --adw-accent-text: #62a0ea;
   --adw-accent-container: #1a5fb4;
   --adw-error-bg: #c01c28;
   --adw-warning-bg: #cd9309;
   --adw-success-bg: #26a269;
-  --adw-font: "Adwaita Sans", "Cantarell", "Ubuntu", "Noto Sans", sans-serif;
   color-scheme: dark !important;
 }
 
-html.theme-light,
-html.theme-dark,
-html.theme-darker,
-html.theme-midnight {
+/* html.theme-* entries keep the (0,1,1) specificity needed to beat Discord's
+   stylesheets; the .theme-* classes cover nested containers as well. */
+:is(html.theme-light, html.theme-dark,
+    .theme-light, .theme-dark, .theme-darker, .theme-midnight) {
   /* Surfaces: frame -> sidebar -> chat -> dialogs */
   --app-frame-background: var(--adw-header-bg) !important;
   --app-frame-border: var(--adw-border) !important;
   --background-base-lowest: var(--adw-header-bg) !important;
   --background-base-lower: var(--adw-sidebar-backdrop) !important;
   --background-base-low: var(--adw-sidebar-bg) !important;
+  --background-gradient-lowest: var(--adw-header-bg) !important;
+  --background-gradient-low: var(--adw-sidebar-bg) !important;
+  --background-gradient-high: var(--adw-sidebar-backdrop) !important;
+  --background-gradient-lower: var(--adw-view-bg) !important;
+  --background-gradient-chat: var(--adw-view-bg) !important;
+  --shadow-ledge: none !important;
   --channel-background-default: var(--adw-sidebar-backdrop) !important;
   --chat-background-default: var(--adw-view-bg) !important;
   --background-surface-high: var(--adw-card-bg) !important;
@@ -84,7 +92,7 @@ html.theme-midnight {
   --bg-surface-raised: var(--adw-raised-bg) !important;
   --card-background-default: var(--adw-card-bg) !important;
   --card-border-default: var(--adw-border) !important;
-  --channeltextarea-background: var(--adw-sidebar-backdrop) !important;
+  --channeltextarea-background: var(--adw-input-bg) !important;
 
   /* Hover, selection, borders (no near-black frame border) */
   --background-mod-muted: var(--adw-hover-bg) !important;
@@ -142,6 +150,32 @@ html.theme-midnight {
   --interactive-accent-background-selected: var(--adw-accent) !important;
   --interactive-accent-background-active: var(--adw-accent-hover) !important;
 
+  /* Accent for switches, checkboxes and radios in settings */
+  --switch-background-selected-default: var(--adw-accent) !important;
+  --switch-background-selected-hover: var(--adw-accent-hover) !important;
+  --switch-background-active: var(--adw-accent-hover) !important;
+  --switch-border-selected-default: var(--adw-accent) !important;
+  --switch-border-selected-hover: var(--adw-accent-hover) !important;
+  --switch-thumb-icon-active: var(--adw-accent) !important;
+  --checkbox-background-selected-default: var(--adw-accent) !important;
+  --checkbox-background-selected-hover: var(--adw-accent-hover) !important;
+  --checkbox-background-active: var(--adw-accent-hover) !important;
+  --checkbox-border-selected-default: var(--adw-accent) !important;
+  --checkbox-border-selected-hover: var(--adw-accent-hover) !important;
+  --radio-background-selected-default: var(--adw-accent) !important;
+  --radio-background-selected-hover: var(--adw-accent-hover) !important;
+  --radio-background-active: var(--adw-accent-hover) !important;
+  --radio-border-selected-default: var(--adw-accent) !important;
+  --radio-border-selected-hover: var(--adw-accent-hover) !important;
+
+  /* Accent for mentions and highlighted mentions in chat */
+  --mention-background: color-mix(in srgb, var(--adw-accent) 24%, transparent) !important;
+  --mention-foreground: var(--adw-accent-text) !important;
+  --message-mentioned-background-default: color-mix(in srgb, var(--adw-accent) 12%, transparent) !important;
+  --message-mentioned-background-hover: color-mix(in srgb, var(--adw-accent) 18%, transparent) !important;
+  --background-mentioned: color-mix(in srgb, var(--adw-accent) 12%, transparent) !important;
+  --background-mentioned-hover: color-mix(in srgb, var(--adw-accent) 18%, transparent) !important;
+
   /* Inputs */
   --input-background-default: var(--adw-sidebar-backdrop) !important;
   --input-border-default: var(--adw-border) !important;
@@ -198,8 +232,7 @@ body,
 /* Fix the thin dark seam between .bar_3zSH5d > .title_3zSH5d and the page:
    .bar_3zSH5d is transparent and shows body, while .sidebarList_pog62O draws
    border-top: 1px solid var(--app-frame-border). Align these colors. */
-div[class*="bar_"][class*="theme-dark"],
-div[class*="bar_"][class*="theme-light"] {
+div[class*="bar_"]:is([class*="theme-dark"], [class*="theme-light"]) {
   background-color: var(--adw-header-bg) !important;
   box-shadow: none !important;
 }
@@ -209,6 +242,77 @@ div[class*="sidebarList_"] {
   border-inline-start-color: var(--adw-border) !important;
 }
 
+/* Hide the sidebar list border under the bottom panels margin */
+div[class*="sidebar_pog62O"]::after {
+  height: 16px !important;
+  background: var(--adw-sidebar-backdrop) !important;
+}
+
+/* Main content area (Friends, messages, etc.) uses its own gradient token
+   that would otherwise stay at the sidebar color. Lighten it to the chat view. */
+main[class*="container_"],
+div[class*="tabBody_"] {
+  background: var(--adw-view-bg) !important;
+}
+
+/* Friends header bar containing the Add Friend button */
+main[class*="container_"] section:has([class*="tabBar_"]),
+main[class*="container_"] section:has([class*="tabBar_"]) > div,
+main[class*="container_"] section:has([class*="tabBar_"]) > div > div {
+  background: var(--adw-view-bg) !important;
+}
+
+/* Active Now cards */
+div[class*="nowPlayingColumn_"] aside section {
+  background-color: #2b2b2f !important;
+}
+
+/* Bottom sidebar panels (voice/user controls) stay on the sidebar color */
+[class*="panels_pog62O"] {
+  background: var(--adw-sidebar-bg) !important;
+}
+
+/* Chat header right-edge fade should match the header, not the sidebar */
+[class*="container_ybUK7Z"] {
+  --__header-bar-background: var(--adw-view-bg) !important;
+}
+
+/* Fade above the chat input should match the chat background */
+[class*="formWithLoadedChatInput_"]:before,
+div[class*="content_z_gUBg"] > main > form:before,
+div[class*="content_z_gUBg"]:before {
+  content: none !important;
+  background: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+div[class*="chatGradient_"] {
+  background: linear-gradient(to bottom, transparent, var(--adw-view-bg)) !important;
+}
+
+/* Switch track: Discord writes its background/border inline from JS palette,
+   so override the inline style for the checked state with !important */
+label:has(input:checked) [data-mana-component="switch"] {
+  background-color: var(--adw-accent) !important;
+  border-color: var(--adw-accent) !important;
+}
+
+label:has(input:checked) [data-mana-component="switch"]:hover {
+  background-color: var(--adw-accent-hover) !important;
+  border-color: var(--adw-accent-hover) !important;
+}
+
+label:has(input:checked) [data-mana-component="switch"] path {
+  fill: var(--adw-accent) !important;
+}
+
+/* Chat message input surface */
+div[class*="channelTextArea_"],
+div[class*="channelTextArea_"] [class*="themedBackground_"] {
+  background: var(--adw-input-bg) !important;
+}
+
 ::-webkit-scrollbar {
   width: 8px !important;
   height: 8px !important;
@@ -216,13 +320,12 @@ div[class*="sidebarList_"] {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--adw-outline) !important;
+  background-color: var(--adw-outline) !important;
   border: 2px solid transparent !important;
   background-clip: content-box !important;
   border-radius: 9999px !important;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--adw-fg-muted) !important;
-  background-clip: content-box !important;
+  background-color: var(--adw-fg-muted) !important;
 }

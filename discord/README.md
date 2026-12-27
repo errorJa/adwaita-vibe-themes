@@ -45,15 +45,15 @@ In Discord DevTools (`Ctrl+Shift+I`) console:
 getComputedStyle(document.documentElement).getPropertyValue('--chat-background-default').trim()
 ```
 
-Expected: `#1d1d20` for dark mode, `#ffffff` for light mode.
+Expected: `#28282c` for dark mode, `#ffffff` for light mode.
 
 ## What it styles
 
 Discord (2025/2026 builds) defines ~648 semantic CSS tokens on `.theme-*`
 of `<html>` instead of the old `--background-primary` / `--text-normal` set.
 The stylesheet overrides those tokens: frame, channel sidebar, chat view,
-popovers, inputs, buttons, hover/selected states, borders, text, status colors
-and scrollbars, plus `Adwaita Sans` typography.
+popovers, inputs, buttons, switches/checkboxes/radios, mentions, hover/selected states,
+borders, text, status colors and scrollbars, plus `Adwaita Sans` typography.
 
 | Discord appearance | Classes on `<html>` |
 | --- | --- |
@@ -62,20 +62,29 @@ and scrollbars, plus `Adwaita Sans` typography.
 | Midnight | `theme-dark theme-midnight` |
 | Light | `theme-light` |
 
-All four are covered; switching Discord to Ash is not required. Dark surfaces use
-`#2e2e32` frame/header/sidebar, `#1d1d20` chat view, `#28282c` sidebar backdrop
-and `#36363a` dialogs; light uses `#ffffff` frame/header/view, `#ebebed` sidebar
-and `#f2f2f4` sidebar backdrop.
-`html.theme-*` selectors and `!important` are needed because
-`content_scripts.css` with `run_at: document_start` is injected before
-Discord's stylesheets.
+All four are covered; switching Discord to Ash is not required. Discord re-declares
+these tokens on nested `.theme-dark` containers (for example the channel sidebar),
+so the overrides also target `.theme-*` elements, including the
+`--background-gradient-low/high` tokens used by sidebar backgrounds,
+`--background-gradient-chat` used by chat, Active Now and the member list, and
+`--background-gradient-lower` used by chat/server headers. Dark surfaces
+use the canonical libadwaita 1.8+ palette, only re-assigned to follow Discord
+Dark's hierarchy (channel sidebar darker than chat): `#1d1d20` frame/titlebar and
+channel sidebar, `#28282c` chat view (message input `#2e2e32`), `#2e2e32` cards and dialogs, `#36363a`
+hover, `#39393d` raised/selected, `#454545` outline; light uses
+`#ffffff` frame/header/view, `#ebebed` sidebar and `#f2f2f4` sidebar backdrop.
+`html.theme-*` selectors and `!important` are needed because `adwaita.css` is
+injected via `content_scripts` with `run_at: document_start`, before Discord's
+stylesheets.
 
 ## Caveats
 
 - The native window frame, titlebar and rounded corners are drawn by
   Chromium / the window manager, not by the page; CSS cannot restyle them.
-- A few rules target hashed classes (`bar_3zSH5d`, `sidebarList_pog62O`) to
-  remove the dark seam under the titlebar; those hashes may change on Discord
-  updates, while the token-based palette remains stable.
+- A few rules target hashed classes (`bar_3zSH5d`, `sidebarList_pog62O`,
+  `container_*`/`tabBody_*`/`tabBar_*`/`nowPlayingColumn_*`/`chatGradient_*`) to
+  remove the dark seam under the titlebar and to keep the main content, Friends
+  header and Active Now cards lighter than the sidebar; those hashes may change
+  on Discord updates, while the token-based palette remains stable.
 - Content scripts run in an isolated world: this is a pure CSS theme, not a
   client mod (no access to Discord's internal JS modules).
